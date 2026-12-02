@@ -1,0 +1,73 @@
+{
+  "source": "imot.bg/imoti-s-padashti-ceni",
+  "updated_at": "2026-12-03T00:03:17.825971+02:00",
+  "latest_samples": [
+    {
+      "title": "2-СТАЕН, град София, Павлово",
+      "old_price": "175000 €",
+      "new_price": "170000 €",
+      "drop_pct": -2.85
+    },
+    {
+      "title": "ГАРАЖ, ПАРКОМЯСТО, град Пловдив, Къ...",
+      "old_price": "35000 €",
+      "new_price": "33000 €",
+      "drop_pct": -5.71
+    },
+    {
+      "title": "МНОГОСТАЕН, град София, Лозенец",
+      "old_price": "385000 €",
+      "new_price": "355000 €",
+      "drop_pct": -7.79
+    },
+    {
+      "title": "КЪЩА, област Варна, с. Нова Шипка",
+      "old_price": "29000 €",
+      "new_price": "24900 €",
+      "drop_pct": -14.13
+    },
+    {
+      "title": "3-СТАЕН, град София, Център",
+      "old_price": "370000 €",
+      "new_price": "359000 €",
+      "drop_pct": -2.97
+    },
+    {
+      "title": "2-СТАЕН, град Варна, Автогара",
+      "old_price": "119900 €",
+      "new_price": "114900 €",
+      "drop_pct": -4.17
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-02",
+      "fetched_at": "2026-12-03T00:03:17.825971+02:00",
+      "bg": {
+        "count": 398,
+        "avg_drop_pct": -5.71,
+        "max_drop_pct": -23.25
+      },
+      "sofia": {
+        "count": 141,
+        "avg_drop_pct": -4.78,
+        "max_drop_pct": -16.98
+      },
+      "plovdiv": {
+        "count": 53,
+        "avg_drop_pct": -5.31,
+        "max_drop_pct": -22.14
+      },
+      "varna": {
+        "count": 49,
+        "avg_drop_pct": -5.77,
+        "max_drop_pct": -13.32
+      },
+      "burgas": {
+        "count": 8,
+        "avg_drop_pct": -6.05,
+        "max_drop_pct": -20.83
+      }
+    }
+  ]
+}

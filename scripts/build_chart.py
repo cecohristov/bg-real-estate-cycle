@@ -24,6 +24,7 @@ if hasattr(sys.stderr, "reconfigure"):
 PROJECT_ROOT = SCRIPT_DIR.parent
 DEFAULT_INPUT = PROJECT_ROOT / "data" / "index_history.json"
 DEFAULT_LATEST_NEWS = PROJECT_ROOT / "data" / "latest_news.json"
+DEFAULT_IMOT_DROPS = PROJECT_ROOT / "data" / "imot_drops.json"
 DEFAULT_HTML_OUTPUT = PROJECT_ROOT / "reports" / "index_chart.html"
 DEFAULT_DOCS_OUTPUT = PROJECT_ROOT / "docs" / "index.html"
 DEFAULT_MD_OUTPUT = PROJECT_ROOT / "reports" / "history_index.md"
@@ -105,7 +106,31 @@ def render_mermaid_chart(months: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def build_markdown_report(data: dict) -> str:
+def render_imot_markdown_section(imot_drops: dict | None) -> str:
+    """Build a compact Markdown summary table for the latest imot.bg price-drop snapshot."""
+    history = (imot_drops or {}).get("history") or []
+    if not history:
+        return ""
+    latest = history[-1]
+    bg = latest.get("bg") or {}
+    avg_pct = f"{bg['avg_drop_pct']:.2f}%" if bg.get("avg_drop_pct") is not None else "—"
+    return "\n".join(
+        [
+            "## Imot.bg — Имоти с падащи цени",
+            "",
+            "| Дата | България (общо) | Ср. намаление | София | Пловдив | Варна | Бургас |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
+            f"| {latest.get('date', '—')} | {bg.get('count', '—')} | {avg_pct} | "
+            f"{(latest.get('sofia') or {}).get('count', '—')} | "
+            f"{(latest.get('plovdiv') or {}).get('count', '—')} | "
+            f"{(latest.get('varna') or {}).get('count', '—')} | "
+            f"{(latest.get('burgas') or {}).get('count', '—')} |",
+            "",
+        ]
+    )
+
+
+def build_markdown_report(data: dict, imot_drops: dict | None = None) -> str:
     """Build the Markdown report containing executive summary, Mermaid chart, and table."""
     months: list[dict] = data.get("months", [])
     kpis = compute_kpis(months)
@@ -171,6 +196,9 @@ def build_markdown_report(data: dict) -> str:
         "\n".join(table_rows),
         "",
     ]
+    imot_md = render_imot_markdown_section(imot_drops)
+    if imot_md:
+        sections.append(imot_md)
     return "\n".join(sections)
 
 
@@ -207,13 +235,86 @@ def render_latest_news_section(latest_news: list[dict] | None) -> str:
     </section>"""
 
 
-def build_html_dashboard(data: dict, latest_news: list[dict] | None = None) -> str:
+def render_imot_section(imot_drops: dict | None) -> str:
+    """Render the imot.bg daily price-drop pulse card with stats, SVG chart container, and samples."""
+    history = (imot_drops or {}).get("history") or []
+    if not history:
+        return ""
+
+    latest = history[-1]
+    bg = latest.get("bg") or {}
+    sofia = latest.get("sofia") or {}
+    plovdiv = latest.get("plovdiv") or {}
+    varna = latest.get("varna") or {}
+    burgas = latest.get("burgas") or {}
+
+    def fmt_city(city: dict) -> str:
+        cnt = city.get("count")
+        avg = city.get("avg_drop_pct")
+        cnt_str = str(cnt) if cnt is not None else "—"
+        avg_str = f" ({avg:.2f}%)" if avg is not None else ""
+        return html.escape(f"{cnt_str}{avg_str}")
+
+    samples_html = ""
+    samples = (imot_drops or {}).get("latest_samples") or []
+    if samples:
+        cards = []
+        for s in samples[:6]:
+            title = html.escape(str(s.get("title") or ""))
+            old_p = html.escape(str(s.get("old_price") or ""))
+            new_p = html.escape(str(s.get("new_price") or ""))
+            pct = s.get("drop_pct")
+            pct_str = f"{pct:.2f}%" if pct is not None else ""
+            cards.append(
+                f'<li><div class="news-title">{title}</div>'
+                f'<div class="news-meta">{old_p} → <strong>{new_p}</strong> '
+                f'<span class="drop-pct">{html.escape(pct_str)}</span></div></li>'
+            )
+        samples_html = f'<ul class="news-list" style="margin-top:12px;">{"".join(cards)}</ul>'
+
+    chart_hint = (
+        "Ежедневен тренд (България и София)"
+        if len(history) >= 2
+        else "Разпределение по градове днес (ежедневният тренд се трупа всяка вечер в 20:30 UTC)"
+    )
+
+    return f"""
+    <section class="card">
+      <div class="table-controls">
+        <div>
+          <strong>Imot.bg — Имоти с падащи цени (ежедневен пулс)</strong>
+          <div class="meta-pill">{html.escape(chart_hint)} • Последна снимка: {html.escape(str(latest.get("date", "—")))}</div>
+        </div>
+        <a class="btn" style="text-decoration:none;" href="https://www.imot.bg/imoti-s-padashti-ceni" target="_blank" rel="noopener noreferrer">Виж в imot.bg</a>
+      </div>
+      <div class="imot-stats">
+        <div class="imot-stat"><span class="imot-lbl">България днес</span><strong>{fmt_city(bg)}</strong></div>
+        <div class="imot-stat"><span class="imot-lbl">София</span><strong>{fmt_city(sofia)}</strong></div>
+        <div class="imot-stat"><span class="imot-lbl">Пловдив</span><strong>{fmt_city(plovdiv)}</strong></div>
+        <div class="imot-stat"><span class="imot-lbl">Варна</span><strong>{fmt_city(varna)}</strong></div>
+        <div class="imot-stat"><span class="imot-lbl">Бургас</span><strong>{fmt_city(burgas)}</strong></div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="imotChart" viewBox="0 0 1040 240" aria-label="Imot.bg имоти с падащи цени"></svg>
+      </div>
+      {samples_html}
+    </section>"""
+
+
+def build_html_dashboard(
+    data: dict,
+    latest_news: list[dict] | None = None,
+    imot_drops: dict | None = None,
+) -> str:
     """Build a self-contained, zero-CDN interactive HTML dashboard with inline SVG chart."""
     months: list[dict] = data.get("months", [])
     kpis = compute_kpis(months)
 
     # Embed safely in <script> by escaping '</' to prevent premature closing.
     safe_json = json.dumps(months, ensure_ascii=False).replace("</", "<\\/")
+    imot_history = (imot_drops or {}).get("history") or []
+    safe_imot_json = json.dumps(imot_history, ensure_ascii=False).replace("</", "<\\/")
+    imot_section_html = render_imot_section(imot_drops)
 
     delta_str = "—"
     if kpis["delta_3m"] is not None:
@@ -354,6 +455,10 @@ def build_html_dashboard(data: dict, latest_news: list[dict] | None = None) -> s
     .news-title a {{ color: #e2e8f0; text-decoration: none; font-weight: 500; }}
     .news-title a:hover {{ color: var(--media); text-decoration: underline; }}
     .news-meta {{ color: var(--muted); font-size: 0.78rem; margin-top: 4px; }}
+    .imot-stats {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }}
+    .imot-stat {{ background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; }}
+    .imot-lbl {{ display: block; color: var(--muted); font-size: 0.76rem; margin-bottom: 2px; }}
+    .drop-pct {{ color: #fca5a5; font-weight: 600; margin-left: 4px; }}
   </style>
 </head>
 <body>
@@ -400,6 +505,7 @@ def build_html_dashboard(data: dict, latest_news: list[dict] | None = None) -> s
         <svg id="cycleChart" viewBox="0 0 1040 420" aria-label="Графика на индекса"></svg>
       </div>
     </section>
+    {imot_section_html}
 
     <section class="card">
       <div class="table-controls">
@@ -573,6 +679,91 @@ def build_html_dashboard(data: dict, latest_news: list[dict] | None = None) -> s
 
     drawChart();
     renderTable([...DATA].reverse());
+
+    const IMOT_DATA = {safe_imot_json};
+    function drawImotChart() {{
+      const imotSvg = document.getElementById("imotChart");
+      if (!imotSvg || !IMOT_DATA.length) return;
+      const W = 1040, H = 240;
+
+      if (IMOT_DATA.length === 1) {{
+        const snap = IMOT_DATA[0];
+        const bgTotal = (snap.bg && snap.bg.count) || 0;
+        const sf = (snap.sofia && snap.sofia.count) || 0;
+        const pl = (snap.plovdiv && snap.plovdiv.count) || 0;
+        const vn = (snap.varna && snap.varna.count) || 0;
+        const bgCity = (snap.burgas && snap.burgas.count) || 0;
+        const rest = Math.max(0, bgTotal - (sf + pl + vn + bgCity));
+        const bars = [
+          {{ label: "София", count: sf, color: "#f59e0b", avg: snap.sofia && snap.sofia.avg_drop_pct }},
+          {{ label: "Пловдив", count: pl, color: "#38bdf8", avg: snap.plovdiv && snap.plovdiv.avg_drop_pct }},
+          {{ label: "Варна", count: vn, color: "#a78bfa", avg: snap.varna && snap.varna.avg_drop_pct }},
+          {{ label: "Бургас", count: bgCity, color: "#34d399", avg: snap.burgas && snap.burgas.avg_drop_pct }},
+          {{ label: "Други градове/области", count: rest, color: "#64748b", avg: null }}
+        ];
+        const maxVal = Math.max(1, ...bars.map((b) => b.count));
+        const padL = 175, padR = 120, barW = W - padL - padR;
+        bars.forEach((b, i) => {{
+          const y = 22 + i * 42;
+          const w = (b.count / maxVal) * barW;
+          imotSvg.appendChild(el("text", {{ x: padL - 10, y: y + 17, fill: "#cbd5e1", "font-size": 12, "text-anchor": "end" }}, b.label));
+          imotSvg.appendChild(el("rect", {{ x: padL, y, width: barW, height: 24, rx: 5, fill: "#0f172a" }}));
+          imotSvg.appendChild(el("rect", {{ x: padL, y, width: Math.max(3, w), height: 24, rx: 5, fill: b.color }}));
+          const lbl = b.avg != null ? `${{b.count}} (ср. ${{b.avg.toFixed(2)}}%)` : `${{b.count}}`;
+          imotSvg.appendChild(el("text", {{ x: padL + Math.max(3, w) + 8, y: y + 17, fill: "#e2e8f0", "font-size": 12 }}, lbl));
+        }});
+        return;
+      }}
+
+      const pad = {{ top: 20, right: 24, bottom: 38, left: 54 }};
+      const cw = W - pad.left - pad.right;
+      const ch = H - pad.top - pad.bottom;
+      const vals = IMOT_DATA.flatMap((d) => [d.bg && d.bg.count, d.sofia && d.sofia.count]).filter((v) => v != null);
+      const maxY = Math.max(10, Math.ceil(Math.max(...vals) * 1.15));
+      const yS = (v) => pad.top + ((maxY - v) / maxY) * ch;
+      const xS = (i) => IMOT_DATA.length <= 1 ? pad.left + cw / 2 : pad.left + (i / (IMOT_DATA.length - 1)) * cw;
+
+      [0, 0.25, 0.5, 0.75, 1].forEach((f) => {{
+        const val = Math.round(maxY * f);
+        const y = yS(val);
+        imotSvg.appendChild(el("line", {{ x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: "#334155", "stroke-dasharray": "3,4" }}));
+        imotSvg.appendChild(el("text", {{ x: pad.left - 8, y: y + 4, fill: "#94a3b8", "font-size": 11, "text-anchor": "end" }}, val));
+      }});
+
+      const bgPts = IMOT_DATA.map((d, i) => d.bg && d.bg.count != null ? `${{xS(i)}},${{yS(d.bg.count)}}` : null).filter(Boolean);
+      const sfPts = IMOT_DATA.map((d, i) => d.sofia && d.sofia.count != null ? `${{xS(i)}},${{yS(d.sofia.count)}}` : null).filter(Boolean);
+      if (bgPts.length > 1) imotSvg.appendChild(el("polyline", {{ fill: "none", stroke: "#f87171", "stroke-width": 2.8, points: bgPts.join(" ") }}));
+      if (sfPts.length > 1) imotSvg.appendChild(el("polyline", {{ fill: "none", stroke: "#f59e0b", "stroke-width": 2.2, points: sfPts.join(" ") }}));
+
+      const step = Math.max(1, Math.ceil(IMOT_DATA.length / 10));
+      IMOT_DATA.forEach((d, i) => {{
+        const x = xS(i);
+        if (i % step === 0 || i === IMOT_DATA.length - 1) {{
+          imotSvg.appendChild(el("text", {{ x, y: H - 12, fill: "#94a3b8", "font-size": 11, "text-anchor": "middle" }}, d.date.slice(5)));
+        }}
+        if (d.bg && d.bg.count != null) {{
+          const pt = el("circle", {{ cx: x, cy: yS(d.bg.count), r: 4.5, fill: "#f87171", stroke: "#0f172a", "stroke-width": 1.8, style: "cursor:pointer" }});
+          pt.addEventListener("mouseenter", (e) => {{
+            const sf = d.sofia ? d.sofia.count : "—";
+            const pl = d.plovdiv ? d.plovdiv.count : "—";
+            const vn = d.varna ? d.varna.count : "—";
+            const bgc = d.burgas ? d.burgas.count : "—";
+            const avg = d.bg.avg_drop_pct != null ? `${{d.bg.avg_drop_pct.toFixed(2)}}%` : "—";
+            tooltip.innerHTML = `
+              <h4>Imot.bg — ${{esc(d.date)}}</h4>
+              <p><strong>България общо:</strong> ${{d.bg.count}} имота (ср. ${{avg}})</p>
+              <p>София: ${{sf}} • Пловдив: ${{pl}} • Варна: ${{vn}} • Бургас: ${{bgc}}</p>
+            `;
+            tooltip.style.display = "block";
+            moveTooltip(e);
+          }});
+          pt.addEventListener("mousemove", moveTooltip);
+          pt.addEventListener("mouseleave", hideTooltip);
+          imotSvg.appendChild(pt);
+        }}
+      }});
+    }}
+    drawImotChart();
   </script>
 </body>
 </html>
@@ -591,18 +782,27 @@ def load_latest_bulgarian_news(latest_news_path: Path | None) -> list[dict]:
     ]
 
 
+def load_json_if_exists(path: Path | None) -> dict | None:
+    """Load a JSON file if it exists, otherwise return None."""
+    if path is None or not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def build_charts(
     input_path: Path,
     html_output: Path,
     md_output: Path,
     docs_output: Path | None = None,
     latest_news_path: Path | None = None,
+    imot_drops_path: Path | None = None,
 ) -> None:
     """Read index_history.json and write HTML (reports + docs) and Markdown/Mermaid outputs."""
     data = json.loads(input_path.read_text(encoding="utf-8"))
     latest_news = load_latest_bulgarian_news(latest_news_path)
-    html_content = build_html_dashboard(data, latest_news=latest_news)
-    md_content = build_markdown_report(data)
+    imot_drops = load_json_if_exists(imot_drops_path)
+    html_content = build_html_dashboard(data, latest_news=latest_news, imot_drops=imot_drops)
+    md_content = build_markdown_report(data, imot_drops=imot_drops)
 
     html_output.parent.mkdir(parents=True, exist_ok=True)
     md_output.parent.mkdir(parents=True, exist_ok=True)
@@ -660,10 +860,46 @@ def run_self_test() -> int:
         tmp = Path(tmpdir)
         in_file = tmp / "index_history.json"
         news_file = tmp / "latest_news.json"
+        imot_file = tmp / "imot_drops.json"
         html_file = tmp / "index_chart.html"
         docs_file = tmp / "docs" / "index.html"
         md_file = tmp / "history_index.md"
         in_file.write_text(json.dumps(sample_data, ensure_ascii=False), encoding="utf-8")
+        imot_file.write_text(
+            json.dumps(
+                {
+                    "source": "imot.bg/imoti-s-padashti-ceni",
+                    "latest_samples": [
+                        {
+                            "title": "2-СТАЕН, град София, Павлово",
+                            "old_price": "175000 €",
+                            "new_price": "170000 €",
+                            "drop_pct": -2.85,
+                        }
+                    ],
+                    "history": [
+                        {
+                            "date": "2026-12-01",
+                            "bg": {"count": 380, "avg_drop_pct": -5.1},
+                            "sofia": {"count": 135, "avg_drop_pct": -4.6},
+                            "plovdiv": {"count": 50, "avg_drop_pct": -5.0},
+                            "varna": {"count": 45, "avg_drop_pct": -5.5},
+                            "burgas": {"count": 7, "avg_drop_pct": -5.8},
+                        },
+                        {
+                            "date": "2026-12-02",
+                            "bg": {"count": 398, "avg_drop_pct": -5.71},
+                            "sofia": {"count": 141, "avg_drop_pct": -4.78},
+                            "plovdiv": {"count": 53, "avg_drop_pct": -5.31},
+                            "varna": {"count": 49, "avg_drop_pct": -5.77},
+                            "burgas": {"count": 8, "avg_drop_pct": -6.05},
+                        },
+                    ],
+                },
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
         news_file.write_text(
             json.dumps(
                 {
@@ -695,20 +931,24 @@ def run_self_test() -> int:
             md_file,
             docs_output=docs_file,
             latest_news_path=news_file,
+            imot_drops_path=imot_file,
         )
         html_text = html_file.read_text(encoding="utf-8")
         docs_text = docs_file.read_text(encoding="utf-8")
         md_text = md_file.read_text(encoding="utf-8")
 
         assert "<svg id=\"cycleChart\"" in html_text
+        assert "<svg id=\"imotChart\"" in html_text
         assert "DATA = [" in html_text
+        assert "IMOT_DATA = [" in docs_text
         assert "3000 евро за кв. м в София" in docs_text
         assert "Великобритания" not in docs_text
+        assert "Imot.bg — Имоти с падащи цени" in md_text
         assert "xychart-beta" in md_text
         assert 'x-axis ["25-01", "25-06", "26-12"]' in md_text
         assert "line [3.2, 3.5, 3.8]" in md_text
 
-    print("Self-test passed: HTML/SVG dashboard, docs/index.html, and Mermaid Markdown report verified.")
+    print("Self-test passed: HTML/SVG dashboard, imot.bg section, docs/index.html, and Mermaid report verified.")
     return 0
 
 
@@ -719,6 +959,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT, help="Входен JSON файл с индекса")
     parser.add_argument("--latest-news", type=Path, default=DEFAULT_LATEST_NEWS, help="Седмичен JSON с новини")
+    parser.add_argument("--imot-drops", type=Path, default=DEFAULT_IMOT_DROPS, help="JSON с имоти с падащи цени")
     parser.add_argument("--html-output", type=Path, default=DEFAULT_HTML_OUTPUT, help="Изходен HTML файл")
     parser.add_argument("--docs-output", type=Path, default=DEFAULT_DOCS_OUTPUT, help="Изходен HTML файл за GitHub Pages")
     parser.add_argument("--md-output", type=Path, default=DEFAULT_MD_OUTPUT, help="Изходен Markdown файл")
@@ -738,6 +979,7 @@ def main() -> int:
         args.md_output,
         docs_output=args.docs_output,
         latest_news_path=args.latest_news,
+        imot_drops_path=args.imot_drops,
     )
     print(
         f"Генерирани графики:\n- {args.html_output}\n- {args.docs_output}\n- {args.md_output}"

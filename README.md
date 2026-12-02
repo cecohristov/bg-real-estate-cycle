@@ -55,12 +55,13 @@ python scripts/build_chart.py
 Исторически индекс и български социални настроения:
 - `scripts/backfill_history.py --months 24` — събира месечни заглавия от Google News BG за последните 24 месеца (`data/history/` + `data/history_summary.json`), филтрирани строго за България.
 - `scripts/fetch_social.py --mode history --months 24` — събира публични дискусии от `r/bulgaria`, `r/Sofia` и отворени български форуми (`forum.investor.bg`, `bg-mamma.com`, `hardwarebg.com/forum`, доколкото са публично достъпни без регистрация).
-- `scripts/build_chart.py` — генерира интерактивната страница `reports/index_chart.html`, сайта `docs/index.html` и Markdown отчета `reports/history_index.md` от `data/index_history.json`.
-- `scripts/weekly_pipeline.py` — седмичен пайплайн без API ключ (събира новини и социални постове, изчислява индекса на Мински и обновява сайта).
+- `scripts/build_chart.py` — генерира интерактивната страница `reports/index_chart.html`, сайта `docs/index.html` и Markdown отчета `reports/history_index.md` от `data/index_history.json` и `data/imot_drops.json`.
+- `scripts/fetch_imot_drops.py` — събира ежедневната бройка и среден % спад на обявите в секция „Имоти с падащи цени“ на `imot.bg` (`data/imot_drops.json`).
+- `scripts/weekly_pipeline.py` — седмичен пайплайн без API ключ (събира новини, социални постове и `imot.bg` падащи цени, изчислява индекса на Мински и обновява сайта; поддържа и `--imot-only` за ежедневно обновяване).
 
 ## Автоматичен уебсайт (GitHub Pages + GitHub Actions)
 
-Проектът е готов за публикуване като безплатен уебсайт (`docs/index.html`), който се обновява сам всяка неделя чрез `.github/workflows/weekly_update.yml`:
+Проектът е готов за публикуване като безплатен уебсайт (`docs/index.html`), който се обновява автоматично чрез `.github/workflows/weekly_update.yml` (всяка вечер в `20:30 UTC` за `imot.bg` падащите цени и всяка неделя за пълния Мински анализ):
 
 1. Създайте ново празно хранилище в GitHub (например `bg-real-estate-cycle`).
 2. Свържете локалната папка и качете кода:

@@ -121,6 +121,10 @@
     .news-title a { color: #e2e8f0; text-decoration: none; font-weight: 500; }
     .news-title a:hover { color: var(--media); text-decoration: underline; }
     .news-meta { color: var(--muted); font-size: 0.78rem; margin-top: 4px; }
+    .imot-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .imot-stat { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; }
+    .imot-lbl { display: block; color: var(--muted); font-size: 0.76rem; margin-bottom: 2px; }
+    .drop-pct { color: #fca5a5; font-weight: 600; margin-left: 4px; }
   </style>
 </head>
 <body>
@@ -166,6 +170,27 @@
       <div class="chart-wrap">
         <svg id="cycleChart" viewBox="0 0 1040 420" aria-label="Графика на индекса"></svg>
       </div>
+    </section>
+    
+    <section class="card">
+      <div class="table-controls">
+        <div>
+          <strong>Imot.bg — Имоти с падащи цени (ежедневен пулс)</strong>
+          <div class="meta-pill">Разпределение по градове днес (ежедневният тренд се трупа всяка вечер в 20:30 UTC) • Последна снимка: 2026-12-02</div>
+        </div>
+        <a class="btn" style="text-decoration:none;" href="https://www.imot.bg/imoti-s-padashti-ceni" target="_blank" rel="noopener noreferrer">Виж в imot.bg</a>
+      </div>
+      <div class="imot-stats">
+        <div class="imot-stat"><span class="imot-lbl">България днес</span><strong>398 (-5.71%)</strong></div>
+        <div class="imot-stat"><span class="imot-lbl">София</span><strong>141 (-4.78%)</strong></div>
+        <div class="imot-stat"><span class="imot-lbl">Пловдив</span><strong>53 (-5.31%)</strong></div>
+        <div class="imot-stat"><span class="imot-lbl">Варна</span><strong>49 (-5.77%)</strong></div>
+        <div class="imot-stat"><span class="imot-lbl">Бургас</span><strong>8 (-6.05%)</strong></div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="imotChart" viewBox="0 0 1040 240" aria-label="Imot.bg имоти с падащи цени"></svg>
+      </div>
+      <ul class="news-list" style="margin-top:12px;"><li><div class="news-title">2-СТАЕН, град София, Павлово</div><div class="news-meta">175000 € → <strong>170000 €</strong> <span class="drop-pct">-2.85%</span></div></li><li><div class="news-title">ГАРАЖ, ПАРКОМЯСТО, град Пловдив, Къ...</div><div class="news-meta">35000 € → <strong>33000 €</strong> <span class="drop-pct">-5.71%</span></div></li><li><div class="news-title">МНОГОСТАЕН, град София, Лозенец</div><div class="news-meta">385000 € → <strong>355000 €</strong> <span class="drop-pct">-7.79%</span></div></li><li><div class="news-title">КЪЩА, област Варна, с. Нова Шипка</div><div class="news-meta">29000 € → <strong>24900 €</strong> <span class="drop-pct">-14.13%</span></div></li><li><div class="news-title">3-СТАЕН, град София, Център</div><div class="news-meta">370000 € → <strong>359000 €</strong> <span class="drop-pct">-2.97%</span></div></li><li><div class="news-title">2-СТАЕН, град Варна, Автогара</div><div class="news-meta">119900 € → <strong>114900 €</strong> <span class="drop-pct">-4.17%</span></div></li></ul>
     </section>
 
     <section class="card">
@@ -349,6 +374,91 @@
 
     drawChart();
     renderTable([...DATA].reverse());
+
+    const IMOT_DATA = [{"date": "2026-12-02", "fetched_at": "2026-12-03T00:03:17.825971+02:00", "bg": {"count": 398, "avg_drop_pct": -5.71, "max_drop_pct": -23.25}, "sofia": {"count": 141, "avg_drop_pct": -4.78, "max_drop_pct": -16.98}, "plovdiv": {"count": 53, "avg_drop_pct": -5.31, "max_drop_pct": -22.14}, "varna": {"count": 49, "avg_drop_pct": -5.77, "max_drop_pct": -13.32}, "burgas": {"count": 8, "avg_drop_pct": -6.05, "max_drop_pct": -20.83}}];
+    function drawImotChart() {
+      const imotSvg = document.getElementById("imotChart");
+      if (!imotSvg || !IMOT_DATA.length) return;
+      const W = 1040, H = 240;
+
+      if (IMOT_DATA.length === 1) {
+        const snap = IMOT_DATA[0];
+        const bgTotal = (snap.bg && snap.bg.count) || 0;
+        const sf = (snap.sofia && snap.sofia.count) || 0;
+        const pl = (snap.plovdiv && snap.plovdiv.count) || 0;
+        const vn = (snap.varna && snap.varna.count) || 0;
+        const bgCity = (snap.burgas && snap.burgas.count) || 0;
+        const rest = Math.max(0, bgTotal - (sf + pl + vn + bgCity));
+        const bars = [
+          { label: "София", count: sf, color: "#f59e0b", avg: snap.sofia && snap.sofia.avg_drop_pct },
+          { label: "Пловдив", count: pl, color: "#38bdf8", avg: snap.plovdiv && snap.plovdiv.avg_drop_pct },
+          { label: "Варна", count: vn, color: "#a78bfa", avg: snap.varna && snap.varna.avg_drop_pct },
+          { label: "Бургас", count: bgCity, color: "#34d399", avg: snap.burgas && snap.burgas.avg_drop_pct },
+          { label: "Други градове/области", count: rest, color: "#64748b", avg: null }
+        ];
+        const maxVal = Math.max(1, ...bars.map((b) => b.count));
+        const padL = 175, padR = 120, barW = W - padL - padR;
+        bars.forEach((b, i) => {
+          const y = 22 + i * 42;
+          const w = (b.count / maxVal) * barW;
+          imotSvg.appendChild(el("text", { x: padL - 10, y: y + 17, fill: "#cbd5e1", "font-size": 12, "text-anchor": "end" }, b.label));
+          imotSvg.appendChild(el("rect", { x: padL, y, width: barW, height: 24, rx: 5, fill: "#0f172a" }));
+          imotSvg.appendChild(el("rect", { x: padL, y, width: Math.max(3, w), height: 24, rx: 5, fill: b.color }));
+          const lbl = b.avg != null ? `${b.count} (ср. ${b.avg.toFixed(2)}%)` : `${b.count}`;
+          imotSvg.appendChild(el("text", { x: padL + Math.max(3, w) + 8, y: y + 17, fill: "#e2e8f0", "font-size": 12 }, lbl));
+        });
+        return;
+      }
+
+      const pad = { top: 20, right: 24, bottom: 38, left: 54 };
+      const cw = W - pad.left - pad.right;
+      const ch = H - pad.top - pad.bottom;
+      const vals = IMOT_DATA.flatMap((d) => [d.bg && d.bg.count, d.sofia && d.sofia.count]).filter((v) => v != null);
+      const maxY = Math.max(10, Math.ceil(Math.max(...vals) * 1.15));
+      const yS = (v) => pad.top + ((maxY - v) / maxY) * ch;
+      const xS = (i) => IMOT_DATA.length <= 1 ? pad.left + cw / 2 : pad.left + (i / (IMOT_DATA.length - 1)) * cw;
+
+      [0, 0.25, 0.5, 0.75, 1].forEach((f) => {
+        const val = Math.round(maxY * f);
+        const y = yS(val);
+        imotSvg.appendChild(el("line", { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: "#334155", "stroke-dasharray": "3,4" }));
+        imotSvg.appendChild(el("text", { x: pad.left - 8, y: y + 4, fill: "#94a3b8", "font-size": 11, "text-anchor": "end" }, val));
+      });
+
+      const bgPts = IMOT_DATA.map((d, i) => d.bg && d.bg.count != null ? `${xS(i)},${yS(d.bg.count)}` : null).filter(Boolean);
+      const sfPts = IMOT_DATA.map((d, i) => d.sofia && d.sofia.count != null ? `${xS(i)},${yS(d.sofia.count)}` : null).filter(Boolean);
+      if (bgPts.length > 1) imotSvg.appendChild(el("polyline", { fill: "none", stroke: "#f87171", "stroke-width": 2.8, points: bgPts.join(" ") }));
+      if (sfPts.length > 1) imotSvg.appendChild(el("polyline", { fill: "none", stroke: "#f59e0b", "stroke-width": 2.2, points: sfPts.join(" ") }));
+
+      const step = Math.max(1, Math.ceil(IMOT_DATA.length / 10));
+      IMOT_DATA.forEach((d, i) => {
+        const x = xS(i);
+        if (i % step === 0 || i === IMOT_DATA.length - 1) {
+          imotSvg.appendChild(el("text", { x, y: H - 12, fill: "#94a3b8", "font-size": 11, "text-anchor": "middle" }, d.date.slice(5)));
+        }
+        if (d.bg && d.bg.count != null) {
+          const pt = el("circle", { cx: x, cy: yS(d.bg.count), r: 4.5, fill: "#f87171", stroke: "#0f172a", "stroke-width": 1.8, style: "cursor:pointer" });
+          pt.addEventListener("mouseenter", (e) => {
+            const sf = d.sofia ? d.sofia.count : "—";
+            const pl = d.plovdiv ? d.plovdiv.count : "—";
+            const vn = d.varna ? d.varna.count : "—";
+            const bgc = d.burgas ? d.burgas.count : "—";
+            const avg = d.bg.avg_drop_pct != null ? `${d.bg.avg_drop_pct.toFixed(2)}%` : "—";
+            tooltip.innerHTML = `
+              <h4>Imot.bg — ${esc(d.date)}</h4>
+              <p><strong>България общо:</strong> ${d.bg.count} имота (ср. ${avg})</p>
+              <p>София: ${sf} • Пловдив: ${pl} • Варна: ${vn} • Бургас: ${bgc}</p>
+            `;
+            tooltip.style.display = "block";
+            moveTooltip(e);
+          });
+          pt.addEventListener("mousemove", moveTooltip);
+          pt.addEventListener("mouseleave", hideTooltip);
+          imotSvg.appendChild(pt);
+        }
+      });
+    }
+    drawImotChart();
   </script>
 </body>
 </html>

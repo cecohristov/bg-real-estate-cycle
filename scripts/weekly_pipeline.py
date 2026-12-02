@@ -15,6 +15,11 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from build_chart import build_charts  # noqa: E402
+from fetch_imot_drops import (  # noqa: E402
+    DEFAULT_OUTPUT as DEFAULT_IMOT_DROPS,
+    collect_imot_drops,
+    upsert_imot_history,
+)
 from fetch_news import build_default_feeds, collect_news, is_bulgaria_focused  # noqa: E402
 from fetch_social import build_weekly_payload, collect_social_posts  # noqa: E402
 
@@ -233,12 +238,20 @@ def run_pipeline(
     limit: int = 15,
     offline: bool = False,
     rebuild_only: bool = False,
+    imot_only: bool = False,
 ) -> int:
-    """Run the full weekly fetch, score, and website-generation pipeline."""
+    """Run the full weekly fetch, imot.bg snapshot, score, and website-generation pipeline."""
     now = datetime.now(timezone.utc)
     month_label = now.strftime("%Y-%m")
 
-    if not rebuild_only:
+    if imot_only:
+        try:
+            snapshot = collect_imot_drops()
+            if snapshot is not None:
+                upsert_imot_history(DEFAULT_IMOT_DROPS, snapshot)
+        except Exception as exc:  # pragma: no cover - defensive guard
+            print(f"[WARN] imot.bg snapshot skipped: {exc}", file=sys.stderr)
+    elif not rebuild_only:
         if not offline:
             news_payload = collect_news(build_default_feeds(), days=days, limit=limit, now=now)
             DEFAULT_LATEST_NEWS.parent.mkdir(parents=True, exist_ok=True)
@@ -254,6 +267,13 @@ def run_pipeline(
                 json.dumps(social_payload, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
             )
+
+            try:
+                snapshot = collect_imot_drops()
+                if snapshot is not None:
+                    upsert_imot_history(DEFAULT_IMOT_DROPS, snapshot)
+            except Exception as exc:  # pragma: no cover - defensive guard
+                print(f"[WARN] imot.bg snapshot skipped: {exc}", file=sys.stderr)
         else:
             news_payload = (
                 json.loads(DEFAULT_LATEST_NEWS.read_text(encoding="utf-8"))
@@ -280,6 +300,7 @@ def run_pipeline(
         DEFAULT_MD_OUTPUT,
         docs_output=DEFAULT_DOCS_OUTPUT,
         latest_news_path=DEFAULT_LATEST_NEWS,
+        imot_drops_path=DEFAULT_IMOT_DROPS,
     )
     print(
         f"Готово: обновени {DEFAULT_DOCS_OUTPUT}, {DEFAULT_HTML_OUTPUT} и {DEFAULT_MD_OUTPUT}"
@@ -357,6 +378,11 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Само регенерира HTML и Markdown графиките от текущия data/index_history.json",
     )
+    parser.add_argument(
+        "--imot-only",
+        action="store_true",
+        help="Обновява само ежедневния пулс от imot.bg и регенерира сайта",
+    )
     parser.add_argument("--self-test", action="store_true", help="Офлайн тест на формулата и графиките")
     return parser.parse_args()
 
@@ -371,6 +397,7 @@ def main() -> int:
         limit=args.limit,
         offline=args.offline,
         rebuild_only=args.rebuild_only,
+        imot_only=args.imot_only,
     )
 
 

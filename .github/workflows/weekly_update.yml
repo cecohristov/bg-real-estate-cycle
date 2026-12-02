@@ -2,8 +2,8 @@ name: Weekly Bulgarian Real Estate Cycle Update
 
 on:
   schedule:
-    # Всяка неделя в 17:00 UTC (19:00 / 20:00 българско време)
-    - cron: "0 17 * * 0"
+    # Всяка вечер в 20:30 UTC (22:30 / 23:30 българско време) — ежедневно за imot.bg, а в неделя и пълен седмичен Мински анализ
+    - cron: "30 20 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,8 +25,14 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
 
-      - name: Run weekly pipeline
-        run: python scripts/weekly_pipeline.py --days 7 --limit 15
+      - name: Run daily imot.bg snapshot or weekly full pipeline
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(date -u +%u)" = "7" ]; then
+            python scripts/weekly_pipeline.py --days 7 --limit 15
+          else
+            python scripts/weekly_pipeline.py --imot-only
+          fi
 
       - name: Commit and push updated data and website
         run: |
@@ -36,6 +42,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: weekly real-estate cycle update ($(date -u +%Y-%m-%d))"
+            git commit -m "chore: automated real-estate cycle update ($(date -u +%Y-%m-%d))"
             git push
           fi
