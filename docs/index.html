@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Индекс на имотния цикъл (България) — Модел на Мински</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-alt: #263348;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --media: #38bdf8;
+      --social: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header { margin-bottom: 20px; }
+    h1 { margin: 0 0 6px; font-size: 1.65rem; font-weight: 700; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+    .kpi-sub { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .swatch { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+    .band-chip { padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; border: 1px solid var(--border); }
+    .chart-wrap { position: relative; width: 100%; overflow-x: auto; }
+    svg { width: 100%; height: auto; display: block; min-width: 720px; }
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: #0b1120;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 10px 12px;
+      max-width: 360px;
+      font-size: 0.84rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      display: none;
+      z-index: 100;
+    }
+    .tooltip h4 { margin: 0 0 6px; font-size: 0.95rem; color: #f8fafc; }
+    .tooltip p { margin: 4px 0; color: #cbd5e1; }
+    .tooltip .meta { color: var(--muted); font-size: 0.78rem; }
+    .table-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--media); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+    tr:hover td { background: rgba(56, 189, 248, 0.06); }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+    }
+    .badge-social { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .auto-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .meta-pill { color: var(--muted); font-size: 0.8rem; }
+    .news-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; }
+    .news-list li { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .news-title a { color: #e2e8f0; text-decoration: none; font-weight: 500; }
+    .news-title a:hover { color: var(--media); text-decoration: underline; }
+    .news-meta { color: var(--muted); font-size: 0.78rem; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Индекс на имотния цикъл в България (24-месечна траектория)</h1>
+      <div class="subtitle">Методология: Хаймън Мински (1.0–5.0) + брокерска реторика + БГ форуми и Reddit • Обновено: 2026-12-01T21:55:00+00:00</div>
+      <span class="auto-badge">Автоматично седмично обновяване чрез GitHub Actions (всяка неделя)</span>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">Текуща оценка (2026-12)</div>
+        <div class="kpi-value">4.2 / 5.0</div>
+        <div class="kpi-sub">Етап 4 — Връх / Стагнация (данъчен и наемен натиск)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">24-месечен диапазон</div>
+        <div class="kpi-value">2.9 – 4.4</div>
+        <div class="kpi-sub">Медиен/брокерски индекс</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">3-месечна промяна (Delta)</div>
+        <div class="kpi-value">-0.1</div>
+        <div class="kpi-sub">Спрямо преди 3 месеца</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Анализирана база</div>
+        <div class="kpi-value">276 / 1</div>
+        <div class="kpi-sub">Медийни заглавия / Reddit постове</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:#38bdf8;"></span> Медиен/брокерски индекс</span>
+        <span class="legend-item"><span class="swatch" style="background:#f59e0b;"></span> Социален индекс (Reddit)</span>
+        <span class="band-chip" style="background:rgba(34,197,94,0.12); color:#86efac;">1.0–2.0 Изместване / Ранен бум</span>
+        <span class="band-chip" style="background:rgba(234,179,8,0.12); color:#fde047;">2.0–3.0 Бум</span>
+        <span class="band-chip" style="background:rgba(249,115,22,0.14); color:#fdba74;">3.0–4.0 Еуфория / Късен бум</span>
+        <span class="band-chip" style="background:rgba(239,68,68,0.14); color:#fca5a5;">4.0–5.0 Връх / Стагнация → Паника</span>
+      </div>
+      <div class="chart-wrap">
+        <svg id="cycleChart" viewBox="0 0 1040 420" aria-label="Графика на индекса"></svg>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="table-controls">
+        <strong>Месечни данни и дивергенция (Медии vs. Социални мрежи)</strong>
+        <div>
+          <button class="btn" onclick="sortTable('month')">Сортирай по месец</button>
+          <button class="btn" onclick="sortTable('media_index')">По медиен индекс</button>
+          <button class="btn" onclick="sortTable('social_index')">По социален индекс</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Месец</th>
+            <th>Медиен</th>
+            <th>Социален</th>
+            <th>Фаза (Мински)</th>
+            <th>Източници</th>
+            <th>Резюме и водещо заглавие</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+    
+    <section class="card">
+      <div class="table-controls">
+        <strong>Последни български новини тази седмица</strong>
+        <span class="meta-pill">Автоматично извлечени чрез RSS</span>
+      </div>
+      <ul class="news-list">
+        <li><div class="news-title"><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE94ejFrdWd2U3YzczJHZFQtdGlhQ2tva3pvSHVsamRwc0tqbTRDd3VSMUNFRHdiajVaN3o3cmkySzIwbjd0aGowTlZjQ01kYkJLT25PN0xacWxaMGFvRWhXRzVQM1NYNlV5WDBv?oc=5" target="_blank" rel="noopener noreferrer">ERP.BG представи приложение за управление на имотни сделки и плащания</a></div><div class="news-meta">Techtrends.bg • 2026-12-01</div></li><li><div class="news-title"><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPV3oyRDV5RFh5RDlDOVFZNjB0TUw2RmhpU1p4bmRXdzVYWjZfamVWb2ZuR2h3dDdBZEp4Y05JSXZISzh2WnYyNGtPR0Jtb2ZoRlZNSnljZzRyemlHZmVXRjBYT29kY3NLSVUwR19IazZ6Z2hZUHJaUGZxY19xbUxUckpIUEJDUWFpNTBoZ210azlMMHJsN0lPUU5DNmhJTXpZMEM4?oc=5" target="_blank" rel="noopener noreferrer">„Продължаваме промяната“ предупреждава за рецесия и критикува кабинета на Румен Радев</a></div><div class="news-meta">Novinata.bg • 2026-12-01</div></li><li><div class="news-title"><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE56QU9WWEdtd2g5ZHQyRmlDS0pBR1BMdmNxWTdFU1QtSXFVTTdkYjhmdTJoekZCYWRCQWNmX2lBejhKQXR1X1RHZFIxbnlnd9IBSEFVX3lxTE9lV2k0WFAzVnl2V2tVUWMyYlprTXRmNFhfeTdRZDBiTlhSWENXRGdLZ0QwOHp4UTV1dFdFQ29qa2wxSHJIT1kwRg?oc=5" target="_blank" rel="noopener noreferrer">Всички индекси на БФБ приключиха днешната сесия на отрицателна територия</a></div><div class="news-meta">Утро Русе • 2026-12-01</div></li><li><div class="news-title"><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE5LbzdpeGY2amZoYXRrQUtQazJGZTFGMEFBQ3ZVSjIzNHdvVzFvdEcyekJOdjNLY3V5S0NrblBRbjgzN3htWmtjOFRLNFcwcDh1WDlBaHdJcmUxUnps0gFcQVVfeXFMTktvN2l4ZjZqZmhhdGtBS1BrMkZlMUYwQUFDdlVKMjM0d29XMW90RzJ6Qk52M0tjdXlLQ2tuUFFuODM3eG1aa2M4VEs0VzBwOHVYOUFod0lyZTFSemw?oc=5" target="_blank" rel="noopener noreferrer">Наемите в Бургас с нов парадокс: 800 евро за двустаен в кв. Ветрен, 300 в „Меден рудник“</a></div><div class="news-meta">Флагман.Бг • 2026-12-01</div></li><li><div class="news-title"><a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxObEIzX21uUVVibDc3MTJVOVgyUW10dHNFaGNZdDZpUTV5NG44TjZ3TzBmcXhnTDFiMjJVbmY1b1hOUlJmVzhrNy03ZGp1MW5rRUlnQXY0aWhFbzZEdTFLejBzaDdqLTJZRGNFdktpVnNOX0UzRUlOWUhpSllwNTdtYV9GYkRacERPQVBkMQ?oc=5" target="_blank" rel="noopener noreferrer">&quot;Евростат&quot;: Българинът купува първото си жилище на 32 години</a></div><div class="news-meta">Вестник &quot;ДУМА&quot; • 2026-12-01</div></li><li><div class="news-title"><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxQdHZNV0cyUU41NFRDeWh5RmlTb2xsNWRtcG1NNUVGdE50bmR0N3pRYkowb1NIa2RjY2dWamFhUHVtZ0NGczVwUzBSU09QNzdhbUZtVkpIQk5JdjRkdWF1SkhWcHdIOGpIY1lCZUtfbU1aT2tVOU9aaGhZU1VRTVNwRDJzYWpWZjNhU3RoZHVoR3A1OXZ1?oc=5" target="_blank" rel="noopener noreferrer">Нови правила за имотите: Кога ще се налага регистрация по ДДС?</a></div><div class="news-meta">Darik.bg • 2026-12-01</div></li><li><div class="news-title"><a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxPN055d1NIeHF3d2VlbkZqY0MzTzZPOVdYZ0dZbEVERGxaaXdXb0lhNnJUUjJ1MWllMV9ibUVnZ1pVR2I3dnNTTkdLTXh3WExRWjNmWDMzRGZvMXRjTVdTWFNFU3A3TkY5MThHTUkyRWxXOWhIcmdmNXN2enlYT2VHcHEzX2tub28?oc=5" target="_blank" rel="noopener noreferrer">Жилищната криза в Европа и къде е България?</a></div><div class="news-meta">News.bg • 2026-12-01</div></li><li><div class="news-title"><a href="https://news.google.com/rss/articles/CBMi5AJBVV95cUxNY2VKZG04LXhvLVNLcVhPQnRBX2NOdEZMZ0VUaDVLUmxHUXpsa0ZzUmtidmhFYnJoVGxOeG02NnEwNlgyeFpUc0JBUXBOVGFPTjVOUk1ESldNRVg0bTl4MEIyajJBNGwzcE9oV19GQTVIUmV6bVE3N0FDY2dxeUR4bG5DM2ZKZ0NYVW9lWi15a3UtSDdHY21HeWpQRldETTlrcHZ5Nk9PMFp4QlV2WEwxUmpGZDN4WVBsVUtndVQyMkJpOVQ1STlpRW1vQ2tFV0lpY0JKTUJoLVpQZ1FTU3o2Z2xYOGw4SG5wQngzeUJ3TENucGR6U1l5VHNjTWV1aE81M0ZKWjVVRGQyNEpGb2c1SlBqRnlzX0Q0NVdyYl9HYmpzZEF2UGE3NkI0ZmRmbnpCd1dWeVRBOWM3aXhwNUU4Q3hPWE5BSzhlTVdSQmxrRWhraFlDVnRxSlVPdWpMTXp6UkxlZw?oc=5" target="_blank" rel="noopener noreferrer">3000 евро за кв. м за дом в хубав квартал на София</a></div><div class="news-meta">Труд • 2026-12-01</div></li><li><div class="news-title"><a href="https://news.google.com/rss/articles/CBMi-AJBVV95cUxOSlFxTUI0VVNZTDYtRWhWeHFvdDEzcUxQT08yVElFd0dTZTNQdEtaY2NyOVcxTW1DNkFhcm9xZEdySV9nZWxWb3FKUnQ1Mnh4UU4yR2pfXzR5S1VHdVJEckZmLVRDMnc3eWlZMkU5ZEhvTFBmT2VFNTFUMGt2TmlINjVpSWhJNVR4Z2M0UWxac0t2MDhZSUNiSnhGVFRrNUplUW1xU29TdUtZU1BWbVdIMW9lRFZ6TDBmcjJfb3NmOEpJakM4OGJaNndtandQUEV1eUstbW1mczI5b0toVkV4SzJfNDF1dWdsWmd4ZVd6eWliemk5dW04X3FjbHBmQ2NNUk5qSy1DUThSOE4zS25mOTd2UFZ4R3kyUDZ1VkIxczVJZmhPZHFseEtxQlc0ZFYwMGVpSUFVRWpWZHF5Mnp0WExJZXBSOGZYZEpXN2JuQ3B0YUpLZzE5akdxbTh6a05FbV95b0RFcmRlUDVaeFNaeTZWNG9fM0xG?oc=5" target="_blank" rel="noopener noreferrer">Има добри възможности за инвестиции в жилища</a></div><div class="news-meta">Труд • 2026-11-30</div></li><li><div class="news-title"><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxOa2xsRGxha3dMd1dfZWMwWFBJSTBBMk5IdXY1Z0wtU2dfWlU2ZnllZXZyZmdLMjlhNG5HcTBsRHNIcWpQbi1FVEZZSDlGTkJnSU95QW54TnFpZlNjZml6NVdtbS1jc3lYX2c0WE15ZkgzdE96RmFvRWpvZUVLUFB1a1I5Vkg0WWR5M3ZQM0hrTDBkYzZqUHA1dEgzWQ?oc=5" target="_blank" rel="noopener noreferrer">Продажбата на личен имот не означава автоматично 20% ДДС: Кого засягат новите правила?</a></div><div class="news-meta">TrafficNews • 2026-11-30</div></li><li><div class="news-title"><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZEg4cEtQXzM1aFVmbm9LX25Ga1ZQckR2RnY1U2tzVWFSNE1qc1hPYlJnUndRNDFVZjhXRk9zUzU1Wm1lTlJfdmpKWUlTTTlJNURIMFZ0d0JRZHp5aFZTTnFMZThiQWNvVG9ONDdFS0ZVSm1WUk9wb1JRcUdRam1BTnIzbXpNSGVidlk0?oc=5" target="_blank" rel="noopener noreferrer">Ще променят ли пазара на имоти новите ДДС правила?</a></div><div class="news-meta">БНР Новини • 2026-11-30</div></li><li><div class="news-title"><a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxNV2VCaUxNd2lUN2dNSG9CLWxNckZvQi1NT0kzcDBzTHJ1b3NPTk1YMEU2YmdJTFRhX2VJRUplc1kwWW9oUnlpVjJSOUZvSmw3Z3otZW5qR1BTRWxJeTVIWWFPMEZUYjJKc2JReUQydlhMMkFNTjFUMF8yMEd0UVVLdTN3cUhQT0xHX3doTGZKUVdoX19hSE1uTWdmODY0SVRFUnJZUC1Lc2xZbzZXSHI2cWM4Wkt0aFla?oc=5" target="_blank" rel="noopener noreferrer">Новите правила за ДДС при имотите: Кой ще трябва да се регистрира преди продажба</a></div><div class="news-meta">Vesti.bg • 2026-11-30</div></li>
+      </ul>
+    </section>
+  </div>
+
+  <div id="tooltip" class="tooltip"></div>
+
+  <script>
+    const DATA = [{"month": "2025-01", "media_index": 2.9, "social_index": null, "phase": "Етап 2–3 — Бум към Еуфория", "media_count": 13, "social_count": 0, "summary": "Силна инерция от 2024 г. (IT и имоти като топ сектори) и високи офертни единични цени.", "top_headline": "Особености на имотния пазар у нас: Къща с гредоред се продава за близо 1 млн. евро", "social_highlight": null}, {"month": "2025-02", "media_index": 3.1, "social_index": null, "phase": "Етап 3 — Ранен стадий на Еуфория", "media_count": 15, "social_count": 0, "summary": "Брокерите отчитат огромно търсене, но наемите в престижните софийски райони започват да замръзват.", "top_headline": "Иво Димовски: На имотния пазар има огромно търсене и ограничено предлагане", "social_highlight": null}, {"month": "2025-03", "media_index": 3.3, "social_index": null, "phase": "Етап 3 — Еуфория", "media_count": 15, "social_count": 0, "summary": "20% ръст по морето и догонване на панелките към цените на тухлените жилища в София и Пловдив.", "top_headline": "Цените на панелките в София гонят тези на тухлените жилища", "social_highlight": null}, {"month": "2025-04", "media_index": 3.4, "social_index": null, "phase": "Етап 3 — Еуфория", "media_count": 7, "social_count": 0, "summary": "Рекорди в луксозния сегмент (116 млн. евро) и 200% 10-годишен ръст в София; първа заявка за регулация на брокерите.", "top_headline": "116 милиона евро лукс: 20 имота над милион и пазар, който чупи рекорди", "social_highlight": null}, {"month": "2025-05", "media_index": 3.5, "social_index": null, "phase": "Етап 3 — Късна еуфория", "media_count": 15, "social_count": 0, "summary": "Рекордни продажби преди еврозоната, но се появяват сигнали за забавени строежи „на зелено“ и отдръпване при земята.", "top_headline": "Пазарът на жилища в България чупи рекорди в навечерието на еврозоната", "social_highlight": null}, {"month": "2025-06", "media_index": 3.6, "social_index": null, "phase": "Етап 3 — Късна еуфория", "media_count": 9, "social_count": 0, "summary": "В София почти изчезват кварталите под 2000 евро/кв. м; капитал изтича и към имоти на Халкидики.", "top_headline": "В София вече почти няма квартали с цени под 2000 евро на кв. метър", "social_highlight": null}, {"month": "2025-07", "media_index": null, "social_index": null, "phase": "Няма данни", "media_count": 0, "social_count": 0, "summary": "Няма върнати заглавия в Google News RSS прозореца за този месец.", "top_headline": null, "social_highlight": null}, {"month": "2025-08", "media_index": 3.6, "social_index": null, "phase": "Етап 3 — Късна еуфория", "media_count": 10, "social_count": 0, "summary": "Тристаен в София около 300 хил. евро при 94 млрд. лв. депозити в банките и очаквания около еврозоната.", "top_headline": "3-стаен апартамент в София - около 300 хил. евро, какво ще се случи с цените в еврозоната?", "social_highlight": null}, {"month": "2025-09", "media_index": 3.7, "social_index": null, "phase": "Етап 3–4 — Преход към Връх", "media_count": 8, "social_count": 0, "summary": "Наемите в София спират да растат, Deloitte отчита най-ниска достъпност; скандали с прекратени договори „на зелено“.", "top_headline": "Наемите в София удариха спирачка", "social_highlight": null}, {"month": "2025-10", "media_index": 3.8, "social_index": null, "phase": "Етап 4 — Връх (точка на прегряване)", "media_count": 15, "social_count": 0, "summary": "Рекордни ипотеки, но директни предупреждения от банкери, че пазарът е близо до точката на прегряване.", "top_headline": "Хампарцумян: Имотният пазар у нас е много близо до точката на прегряване", "social_highlight": null}, {"month": "2025-11", "media_index": 3.7, "social_index": null, "phase": "Етап 4 — Връх / Плато", "media_count": 10, "social_count": 0, "summary": "По-бавен пазар в по-малките градове (Смолян), фокус върху наемния бизнес и нови мегапроекти в Пловдив.", "top_headline": "Интервю | Страхил Иванов: При наемите в България има страшно много бизнес", "social_highlight": null}, {"month": "2025-12", "media_index": 3.8, "social_index": null, "phase": "Етап 4 — Връх / Стагнация", "media_count": 9, "social_count": 0, "summary": "Цените растат с 15.4% г/г, но във Варна вече се отчита спад на сделките при растящи цени.", "top_headline": "Варна – изключението преди еврото: Спад на сделките и ръст на цените", "social_highlight": null}, {"month": "2026-01", "media_index": 3.8, "social_index": null, "phase": "Етап 4 — Връх / Стагнация", "media_count": 9, "social_count": 0, "summary": "Варна навлиза в плато, брокери признават масови покупки преди еврото, наемите в София скачат с 20%.", "top_headline": "Имотният пазар във Варна навлиза в плато през 2026 г.", "social_highlight": null}, {"month": "2026-02", "media_index": 3.9, "social_index": null, "phase": "Етап 4 — Връх / Стагнация", "media_count": 15, "social_count": 0, "summary": "Ясна смяна на реториката („Краят на имотната еуфория“) при екстремни единични цени (10 000 евро/кв. м).", "top_headline": "Краят на имотната еуфория: Наблюдава се „преобръщане“ на пазара", "social_highlight": null}, {"month": "2026-03", "media_index": 4.0, "social_index": null, "phase": "Етап 4 — Връх / Стагнация", "media_count": 10, "social_count": 0, "summary": "Твърди данни за охлаждане: 17.4% спад в броя сделки и навлизане на пазара в „леко плато“.", "top_headline": "17.4% по-малко сделки тази година: Еврото ли удари имотния пазар?", "social_highlight": null}, {"month": "2026-04", "media_index": 4.1, "social_index": null, "phase": "Етап 4 — Стагнация / Оттегляне на спекуланти", "media_count": 15, "social_count": 0, "summary": "Над 20% по-малко сделки във Варна и оттегляне на инвеститори и спекуланти при все още инертни цени.", "top_headline": "Инвеститори и спекуланти се оттеглят от пазара на имоти у нас", "social_highlight": null}, {"month": "2026-05", "media_index": 4.2, "social_index": null, "phase": "Етап 4 — Късна стагнация (пазар на купувача)", "media_count": 13, "social_count": 0, "summary": "За първи път от 12 г. предлагането изпреварва търсенето; повече огледи и договаряне на цените.", "top_headline": "За първи път от 12 години предлагането на жилища в големите градове у нас изпреварва търсенето", "social_highlight": null}, {"month": "2026-06", "media_index": 4.1, "social_index": null, "phase": "Етап 4 — Стагнация / Застой на надценените", "media_count": 10, "social_count": 0, "summary": "Брокерската реторика преминава към „справедлива цена“; надценените имоти се застояват на пазара.", "top_headline": "Брокер: Имотите вече ще се продават на справедлива пазарна цена, надценените ще се застояват", "social_highlight": null}, {"month": "2026-07", "media_index": 4.3, "social_index": null, "phase": "Етап 4 — Късна стагнация (отстъпки при 40%)", "media_count": 15, "social_count": 0, "summary": "18% спад на продажбите за Q2, 40% от сделките са с отстъпка, продавачите изостават с 6 месеца от реалността.", "top_headline": "Двуцифрен спад на сделките с имоти, 40% се продават с отстъпка", "social_highlight": null}, {"month": "2026-08", "media_index": 4.2, "social_index": null, "phase": "Етап 4 — Стагнация / Ценови натиск", "media_count": 11, "social_count": 0, "summary": "Новите жилища до 250 хил. евро в София са под най-силен натиск при продължаващо забавяне на сделките.", "top_headline": "Сегментът на новите жилища до 250 хил. евро в София е под най-силен натиск", "social_highlight": null}, {"month": "2026-09", "media_index": 4.3, "social_index": null, "phase": "Етап 4 — Преход към корекция", "media_count": 10, "social_count": 0, "summary": "НСИ отчита над 18% годишен спад на сделките, над 60% от продавачите коригират цените; 2/3 от покупките в София са с ипотека.", "top_headline": "Над 18% спад в броя на сделките с жилища за една година отчита националната статистика", "social_highlight": null}, {"month": "2026-10", "media_index": 4.4, "social_index": null, "phase": "Етап 4–5 — Предкорекционна фаза (отстъпки при 70%)", "media_count": 15, "social_count": 0, "summary": "Сделките в Пловдив падат с 24%, близо 70% от сделките се договарят с отстъпка (~5%), риск от по-скъпи ипотеки.", "top_headline": "Близо 70% от сделките с имоти у нас се договарят с отстъпка, най-често около 5%", "social_highlight": null}, {"month": "2026-11", "media_index": 4.3, "social_index": 4.2, "phase": "Етап 4–5 — Регулаторен шок и отстъпки", "media_count": 15, "social_count": 1, "summary": "Продавачите вече са склонни на големи отстъпки; приета е задължителна ДДС регистрация за нови сгради и търговски имоти.", "top_headline": "Продавачите вече са склонни на големи отстъпки: Колко и за какви имоти?", "social_highlight": "HardwareBG: предупреждение за фирма „Гарантиран наем“ ЕООД (наемно напрежение)"}, {"month": "2026-12", "media_index": 4.2, "social_index": null, "phase": "Етап 4 — Връх / Стагнация (данъчен и наемен натиск)", "media_count": 12, "social_count": 0, "summary": "Наемателите във Варна спадат драстично, парадокс при наемите в Бургас и нови разяснения по ДДС режима.", "top_headline": "Наемателите във Варна спаднаха драстично", "social_highlight": null}];
+    const svg = document.getElementById("cycleChart");
+    const tooltip = document.getElementById("tooltip");
+    const NS = "http://www.w3.org/2000/svg";
+
+    function el(tag, attrs = {}, text = null) {
+      const node = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+      if (text !== null) node.textContent = text;
+      return node;
+    }
+
+    function drawChart() {
+      const W = 1040, H = 420;
+      const pad = { top: 20, right: 24, bottom: 52, left: 48 };
+      const cw = W - pad.left - pad.right;
+      const ch = H - pad.top - pad.bottom;
+
+      const yScale = (val) => pad.top + ((5.0 - val) / 4.0) * ch;
+      const xScale = (idx) =>
+        DATA.length <= 1 ? pad.left + cw / 2 : pad.left + (idx / (DATA.length - 1)) * cw;
+
+      const bands = [
+        { from: 4.0, to: 5.0, color: "rgba(239,68,68,0.14)", label: "Етап 4–5: Връх / Паника" },
+        { from: 3.0, to: 4.0, color: "rgba(249,115,22,0.11)", label: "Етап 3–4: Еуфория / Късен цикъл" },
+        { from: 2.0, to: 3.0, color: "rgba(234,179,8,0.09)", label: "Етап 2–3: Бум" },
+        { from: 1.0, to: 2.0, color: "rgba(34,197,94,0.09)", label: "Етап 1–2: Изместване" }
+      ];
+
+      bands.forEach((b) => {
+        const yTop = yScale(b.to);
+        const yBot = yScale(b.from);
+        svg.appendChild(el("rect", { x: pad.left, y: yTop, width: cw, height: yBot - yTop, fill: b.color }));
+        svg.appendChild(el("text", { x: pad.left + 8, y: yTop + 15, fill: "#94a3b8", "font-size": 11 }, b.label));
+      });
+
+      [1, 2, 3, 4, 5].forEach((tick) => {
+        const y = yScale(tick);
+        svg.appendChild(el("line", { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: "#334155", "stroke-dasharray": "3,4" }));
+        svg.appendChild(el("text", { x: pad.left - 10, y: y + 4, fill: "#94a3b8", "font-size": 12, "text-anchor": "end" }, tick.toFixed(1)));
+      });
+
+      DATA.forEach((d, i) => {
+        const x = xScale(i);
+        if (i % 2 === 0 || i === DATA.length - 1) {
+          const lbl = d.month.length === 7 ? d.month.slice(2) : d.month;
+          svg.appendChild(el("text", { x, y: H - 20, fill: "#94a3b8", "font-size": 11, "text-anchor": "middle" }, lbl));
+        }
+      });
+
+      const mediaPts = DATA.map((d, i) => d.media_index != null ? `${xScale(i)},${yScale(d.media_index)}` : null).filter(Boolean);
+      if (mediaPts.length > 1) {
+        svg.appendChild(el("polyline", { fill: "none", stroke: "#38bdf8", "stroke-width": 3, "stroke-linejoin": "round", points: mediaPts.join(" ") }));
+      }
+
+      // Draw connected segments across consecutive or sparse social points with dashed line
+      const socialPts = DATA.map((d, i) => d.social_index != null ? `${xScale(i)},${yScale(d.social_index)}` : null).filter(Boolean);
+      if (socialPts.length > 1) {
+        svg.appendChild(el("polyline", { fill: "none", stroke: "#f59e0b", "stroke-width": 2.4, "stroke-dasharray": "6,4", points: socialPts.join(" ") }));
+      }
+
+      DATA.forEach((d, i) => {
+        const x = xScale(i);
+        if (d.media_index != null) {
+          const c = el("circle", { cx: x, cy: yScale(d.media_index), r: 5, fill: "#38bdf8", stroke: "#0f172a", "stroke-width": 2, style: "cursor:pointer" });
+          c.addEventListener("mouseenter", (e) => showTooltip(e, d));
+          c.addEventListener("mousemove", moveTooltip);
+          c.addEventListener("mouseleave", hideTooltip);
+          svg.appendChild(c);
+        }
+        if (d.social_index != null) {
+          const s = el("circle", { cx: x, cy: yScale(d.social_index), r: 5, fill: "#f59e0b", stroke: "#0f172a", "stroke-width": 2, style: "cursor:pointer" });
+          s.addEventListener("mouseenter", (e) => showTooltip(e, d));
+          s.addEventListener("mousemove", moveTooltip);
+          s.addEventListener("mouseleave", hideTooltip);
+          svg.appendChild(s);
+        }
+      });
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function showTooltip(evt, d) {
+      const socialStr = d.social_index != null ? `${Number(d.social_index).toFixed(1)} / 5.0` : "няма данни";
+      tooltip.innerHTML = `
+        <h4>${esc(d.month)} — ${esc(d.phase || "—")}</h4>
+        <p><strong>Медиен индекс:</strong> ${d.media_index != null ? Number(d.media_index).toFixed(1) : "—"} / 5.0 (${d.media_count || 0} статии)</p>
+        <p><strong>Социален индекс:</strong> ${socialStr} (${d.social_count || 0} поста)</p>
+        <p>${esc(d.summary || "")}</p>
+        ${d.top_headline ? `<p class="meta">Новина: ${esc(d.top_headline)}</p>` : ""}
+        ${d.social_highlight ? `<p class="meta">Reddit: ${esc(d.social_highlight)}</p>` : ""}
+      `;
+      tooltip.style.display = "block";
+      moveTooltip(evt);
+    }
+
+    function moveTooltip(evt) {
+      const x = Math.min(window.innerWidth - 380, evt.clientX + 14);
+      const y = Math.min(window.innerHeight - 220, evt.clientY + 14);
+      tooltip.style.left = Math.max(10, x) + "px";
+      tooltip.style.top = Math.max(10, y) + "px";
+    }
+
+    function hideTooltip() {
+      tooltip.style.display = "none";
+    }
+
+    let sortDir = -1;
+    let lastField = "month";
+    function sortTable(field) {
+      if (lastField === field) sortDir *= -1;
+      else { lastField = field; sortDir = -1; }
+      const rows = [...DATA].sort((a, b) => {
+        const va = a[field] ?? -1;
+        const vb = b[field] ?? -1;
+        if (va < vb) return -1 * sortDir;
+        if (va > vb) return 1 * sortDir;
+        return 0;
+      });
+      renderTable(rows);
+    }
+
+    function renderTable(rows) {
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = rows.map((d) => `
+        <tr>
+          <td><strong>${esc(d.month)}</strong></td>
+          <td><span class="badge">${d.media_index != null ? Number(d.media_index).toFixed(1) : "—"}</span></td>
+          <td><span class="badge badge-social">${d.social_index != null ? Number(d.social_index).toFixed(1) : "—"}</span></td>
+          <td>${esc(d.phase || "—")}</td>
+          <td>${d.media_count || 0} ст. / ${d.social_count || 0} п.</td>
+          <td>
+            <div>${esc(d.summary || "—")}</div>
+            ${d.top_headline ? `<div class="meta">Водещо: ${esc(d.top_headline)}</div>` : ""}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    drawChart();
+    renderTable([...DATA].reverse());
+  </script>
+</body>
+</html>

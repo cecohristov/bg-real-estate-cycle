@@ -1,0 +1,155 @@
+{
+  "fetched_at": "2026-12-01T21:32:09.770283+00:00",
+  "days_window": 7,
+  "article_count": 15,
+  "feeds_status": [
+    {
+      "name": "Google News BG",
+      "url": "https://news.google.com/rss/search?q=(%D0%B8%D0%BC%D0%BE%D1%82%D0%B8+OR+%D0%B6%D0%B8%D0%BB%D0%B8%D1%89%D0%B0+OR+%D0%B8%D0%BF%D0%BE%D1%82%D0%B5%D0%BA%D0%B8)+(%D0%B1%D1%80%D0%BE%D0%BA%D0%B5%D1%80%D0%B8+OR+%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B8+OR+%D1%86%D0%B5%D0%BD%D0%B8)+when:7d&hl=bg&gl=BG&ceid=BG:bg",
+      "status": "ok",
+      "raw_count": 55,
+      "matched_count": 55
+    },
+    {
+      "name": "Investor.bg",
+      "url": "https://www.investor.bg/rss/",
+      "status": "error",
+      "error": "404 Client Error: Not Found for url: https://www.investor.bg/rss"
+    },
+    {
+      "name": "Pariteni.bg",
+      "url": "https://www.pariteni.bg/rss",
+      "status": "error",
+      "error": "404 Client Error: Not Found for url: https://www.pariteni.bg/rss"
+    },
+    {
+      "name": "Capital.bg",
+      "url": "https://www.capital.bg/rss/",
+      "status": "ok",
+      "raw_count": 30,
+      "matched_count": 0
+    }
+  ],
+  "articles": [
+    {
+      "title": "ERP.BG представи приложение за управление на имотни сделки и плащания",
+      "published": "2026-12-01T17:52:17+00:00",
+      "source": "Techtrends.bg",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE94ejFrdWd2U3YzczJHZFQtdGlhQ2tva3pvSHVsamRwc0tqbTRDd3VSMUNFRHdiajVaN3o3cmkySzIwbjd0aGowTlZjQ01kYkJLT25PN0xacWxaMGFvRWhXRzVQM1NYNlV5WDBv?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "ERP.BG представи приложение за управление на имотни сделки и плащания Techtrends.bg"
+    },
+    {
+      "title": "„Продължаваме промяната“ предупреждава за рецесия и критикува кабинета на Румен Радев",
+      "published": "2026-12-01T17:00:33+00:00",
+      "source": "Novinata.bg",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPV3oyRDV5RFh5RDlDOVFZNjB0TUw2RmhpU1p4bmRXdzVYWjZfamVWb2ZuR2h3dDdBZEp4Y05JSXZISzh2WnYyNGtPR0Jtb2ZoRlZNSnljZzRyemlHZmVXRjBYT29kY3NLSVUwR19IazZ6Z2hZUHJaUGZxY19xbUxUckpIUEJDUWFpNTBoZ210azlMMHJsN0lPUU5DNmhJTXpZMEM4?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "„Продължаваме промяната“ предупреждава за рецесия и критикува кабинета на Румен Радев Novinata.bg"
+    },
+    {
+      "title": "Всички индекси на БФБ приключиха днешната сесия на отрицателна територия",
+      "published": "2026-12-01T16:12:07+00:00",
+      "source": "Утро Русе",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE56QU9WWEdtd2g5ZHQyRmlDS0pBR1BMdmNxWTdFU1QtSXFVTTdkYjhmdTJoekZCYWRCQWNmX2lBejhKQXR1X1RHZFIxbnlnd9IBSEFVX3lxTE9lV2k0WFAzVnl2V2tVUWMyYlprTXRmNFhfeTdRZDBiTlhSWENXRGdLZ0QwOHp4UTV1dFdFQ29qa2wxSHJIT1kwRg?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Всички индекси на БФБ приключиха днешната сесия на отрицателна територия Утро Русе"
+    },
+    {
+      "title": "Наемите в Бургас с нов парадокс: 800 евро за двустаен в кв. Ветрен, 300 в „Меден рудник“",
+      "published": "2026-12-01T15:48:31+00:00",
+      "source": "Флагман.Бг",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5LbzdpeGY2amZoYXRrQUtQazJGZTFGMEFBQ3ZVSjIzNHdvVzFvdEcyekJOdjNLY3V5S0NrblBRbjgzN3htWmtjOFRLNFcwcDh1WDlBaHdJcmUxUnps0gFcQVVfeXFMTktvN2l4ZjZqZmhhdGtBS1BrMkZlMUYwQUFDdlVKMjM0d29XMW90RzJ6Qk52M0tjdXlLQ2tuUFFuODM3eG1aa2M4VEs0VzBwOHVYOUFod0lyZTFSemw?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Наемите в Бургас с нов парадокс: 800 евро за двустаен в кв. Ветрен, 300 в „Меден рудник“ Флагман.Бг"
+    },
+    {
+      "title": "Цените на жилищата във Великобритания замръзнаха",
+      "published": "2026-12-01T13:37:00+00:00",
+      "source": "Fakti.bg",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPY1dBVjlVckVVelpTbWFNZ2xEVm5TZ3ItNzZlemkxeVNWdlNYVVYtRTQ3am11Xy1vVmF6MU9fck0wY1gzM0p5OERvZ1BETGNUWEU3T3pUUFJrRXRnU0sxamN5SWNQajRmR3F0bGhkTDFuNy1uZTFtTERaUFRfbl96bEFCYnZ5cmJYVTBGWGt3?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Цените на жилищата във Великобритания замръзнаха Fakti.bg"
+    },
+    {
+      "title": "Бавно поскъпване на жилищата в Германия ᐉ Новини от Fakti.bg - Имоти",
+      "published": "2026-12-01T13:21:00+00:00",
+      "source": "Fakti.bg",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQUUZ6MS1MM1dCYkMtdV9ITkpfMnAwSmFqblZlV01WZ1psSW1RRkFxMm4xNjJvald4YUQxYnpCTHlQcm9CeWlPZzdnb1VlZi1QVmxsalF5Tjl1ZTJqcDgtTDlCY1l6OUIyRlVNUUtwUXZBUkJ1WE1qbFdQSVkzQnF3RXlR?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Бавно поскъпване на жилищата в Германия ᐉ Новини от Fakti.bg - Имоти Fakti.bg"
+    },
+    {
+      "title": "\"Евростат\": Българинът купува първото си жилище на 32 години",
+      "published": "2026-12-01T11:12:40+00:00",
+      "source": "Вестник \"ДУМА\"",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxObEIzX21uUVVibDc3MTJVOVgyUW10dHNFaGNZdDZpUTV5NG44TjZ3TzBmcXhnTDFiMjJVbmY1b1hOUlJmVzhrNy03ZGp1MW5rRUlnQXY0aWhFbzZEdTFLejBzaDdqLTJZRGNFdktpVnNOX0UzRUlOWUhpSllwNTdtYV9GYkRacERPQVBkMQ?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "\"Евростат\": Българинът купува първото си жилище на 32 години Вестник \"ДУМА\""
+    },
+    {
+      "title": "Нови правила за имотите: Кога ще се налага регистрация по ДДС?",
+      "published": "2026-12-01T09:35:31+00:00",
+      "source": "Darik.bg",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdHZNV0cyUU41NFRDeWh5RmlTb2xsNWRtcG1NNUVGdE50bmR0N3pRYkowb1NIa2RjY2dWamFhUHVtZ0NGczVwUzBSU09QNzdhbUZtVkpIQk5JdjRkdWF1SkhWcHdIOGpIY1lCZUtfbU1aT2tVOU9aaGhZU1VRTVNwRDJzYWpWZjNhU3RoZHVoR3A1OXZ1?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Нови правила за имотите: Кога ще се налага регистрация по ДДС? Darik.bg"
+    },
+    {
+      "title": "Жилищната криза в Европа и къде е България?",
+      "published": "2026-12-01T09:00:02+00:00",
+      "source": "News.bg",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPN055d1NIeHF3d2VlbkZqY0MzTzZPOVdYZ0dZbEVERGxaaXdXb0lhNnJUUjJ1MWllMV9ibUVnZ1pVR2I3dnNTTkdLTXh3WExRWjNmWDMzRGZvMXRjTVdTWFNFU3A3TkY5MThHTUkyRWxXOWhIcmdmNXN2enlYT2VHcHEzX2tub28?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Жилищната криза в Европа и къде е България? News.bg"
+    },
+    {
+      "title": "3000 евро за кв. м за дом в хубав квартал на София",
+      "published": "2026-12-01T04:35:00+00:00",
+      "source": "Труд",
+      "url": "https://news.google.com/rss/articles/CBMi5AJBVV95cUxNY2VKZG04LXhvLVNLcVhPQnRBX2NOdEZMZ0VUaDVLUmxHUXpsa0ZzUmtidmhFYnJoVGxOeG02NnEwNlgyeFpUc0JBUXBOVGFPTjVOUk1ESldNRVg0bTl4MEIyajJBNGwzcE9oV19GQTVIUmV6bVE3N0FDY2dxeUR4bG5DM2ZKZ0NYVW9lWi15a3UtSDdHY21HeWpQRldETTlrcHZ5Nk9PMFp4QlV2WEwxUmpGZDN4WVBsVUtndVQyMkJpOVQ1STlpRW1vQ2tFV0lpY0JKTUJoLVpQZ1FTU3o2Z2xYOGw4SG5wQngzeUJ3TENucGR6U1l5VHNjTWV1aE81M0ZKWjVVRGQyNEpGb2c1SlBqRnlzX0Q0NVdyYl9HYmpzZEF2UGE3NkI0ZmRmbnpCd1dWeVRBOWM3aXhwNUU4Q3hPWE5BSzhlTVdSQmxrRWhraFlDVnRxSlVPdWpMTXp6UkxlZw?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "3000 евро за кв. м за дом в хубав квартал на София Труд"
+    },
+    {
+      "title": "Има добри възможности за инвестиции в жилища",
+      "published": "2026-11-30T20:39:00+00:00",
+      "source": "Труд",
+      "url": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxOSlFxTUI0VVNZTDYtRWhWeHFvdDEzcUxQT08yVElFd0dTZTNQdEtaY2NyOVcxTW1DNkFhcm9xZEdySV9nZWxWb3FKUnQ1Mnh4UU4yR2pfXzR5S1VHdVJEckZmLVRDMnc3eWlZMkU5ZEhvTFBmT2VFNTFUMGt2TmlINjVpSWhJNVR4Z2M0UWxac0t2MDhZSUNiSnhGVFRrNUplUW1xU29TdUtZU1BWbVdIMW9lRFZ6TDBmcjJfb3NmOEpJakM4OGJaNndtandQUEV1eUstbW1mczI5b0toVkV4SzJfNDF1dWdsWmd4ZVd6eWliemk5dW04X3FjbHBmQ2NNUk5qSy1DUThSOE4zS25mOTd2UFZ4R3kyUDZ1VkIxczVJZmhPZHFseEtxQlc0ZFYwMGVpSUFVRWpWZHF5Mnp0WExJZXBSOGZYZEpXN2JuQ3B0YUpLZzE5akdxbTh6a05FbV95b0RFcmRlUDVaeFNaeTZWNG9fM0xG?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Има добри възможности за инвестиции в жилища Труд"
+    },
+    {
+      "title": "Продажбата на личен имот не означава автоматично 20% ДДС: Кого засягат новите правила?",
+      "published": "2026-11-30T18:00:00+00:00",
+      "source": "TrafficNews",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOa2xsRGxha3dMd1dfZWMwWFBJSTBBMk5IdXY1Z0wtU2dfWlU2ZnllZXZyZmdLMjlhNG5HcTBsRHNIcWpQbi1FVEZZSDlGTkJnSU95QW54TnFpZlNjZml6NVdtbS1jc3lYX2c0WE15ZkgzdE96RmFvRWpvZUVLUFB1a1I5Vkg0WWR5M3ZQM0hrTDBkYzZqUHA1dEgzWQ?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Продажбата на личен имот не означава автоматично 20% ДДС: Кого засягат новите правила? TrafficNews"
+    },
+    {
+      "title": "Ще променят ли пазара на имоти новите ДДС правила?",
+      "published": "2026-11-30T14:43:38+00:00",
+      "source": "БНР Новини",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZEg4cEtQXzM1aFVmbm9LX25Ga1ZQckR2RnY1U2tzVWFSNE1qc1hPYlJnUndRNDFVZjhXRk9zUzU1Wm1lTlJfdmpKWUlTTTlJNURIMFZ0d0JRZHp5aFZTTnFMZThiQWNvVG9ONDdFS0ZVSm1WUk9wb1JRcUdRam1BTnIzbXpNSGVidlk0?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Ще променят ли пазара на имоти новите ДДС правила? БНР Новини"
+    },
+    {
+      "title": "Новите правила за ДДС при имотите: Кой ще трябва да се регистрира преди продажба",
+      "published": "2026-11-30T14:31:00+00:00",
+      "source": "Vesti.bg",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNV2VCaUxNd2lUN2dNSG9CLWxNckZvQi1NT0kzcDBzTHJ1b3NPTk1YMEU2YmdJTFRhX2VJRUplc1kwWW9oUnlpVjJSOUZvSmw3Z3otZW5qR1BTRWxJeTVIWWFPMEZUYjJKc2JReUQydlhMMkFNTjFUMF8yMEd0UVVLdTN3cUhQT0xHX3doTGZKUVdoX19hSE1uTWdmODY0SVRFUnJZUC1Lc2xZbzZXSHI2cWM4Wkt0aFla?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Новите правила за ДДС при имотите: Кой ще трябва да се регистрира преди продажба Vesti.bg"
+    },
+    {
+      "title": "ПБ: Ще сложим ред в имотния бранш, няма да спрем само с ДДС",
+      "published": "2026-11-30T14:21:38+00:00",
+      "source": "Mediapool.bg",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWWFiOWQ2a1BtR3lybXdQazVjbDduN1d0Q3FzbHZmNVpTeDgtcm05SWo0NTAxcXhrdXdFUnR3QVUzU0ZYRXB4ZmNDWHBvMkxlMXBmNnpOSHNLSkJuODA4aWpzZW5oY3hSRUlvS09tZXVQNHl4NWIzTWlXUHJUd3RlSjlldVl5YTh2QU1hanJGWHNGZDhMYzI5eDRPdUg?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "ПБ: Ще сложим ред в имотния бранш, няма да спрем само с ДДС Mediapool.bg"
+    }
+  ]
+}
