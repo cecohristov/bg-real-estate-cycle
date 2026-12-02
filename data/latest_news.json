@@ -1,14 +1,14 @@
 {
-  "fetched_at": "2026-12-01T21:32:09.770283+00:00",
+  "fetched_at": "2026-12-02T22:05:14.261958+00:00",
   "days_window": 7,
   "article_count": 15,
   "feeds_status": [
     {
       "name": "Google News BG",
-      "url": "https://news.google.com/rss/search?q=(%D0%B8%D0%BC%D0%BE%D1%82%D0%B8+OR+%D0%B6%D0%B8%D0%BB%D0%B8%D1%89%D0%B0+OR+%D0%B8%D0%BF%D0%BE%D1%82%D0%B5%D0%BA%D0%B8)+(%D0%B1%D1%80%D0%BE%D0%BA%D0%B5%D1%80%D0%B8+OR+%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B8+OR+%D1%86%D0%B5%D0%BD%D0%B8)+when:7d&hl=bg&gl=BG&ceid=BG:bg",
+      "url": "https://news.google.com/rss/search?q=(%D0%B8%D0%BC%D0%BE%D1%82%D0%B8+OR+%D0%B6%D0%B8%D0%BB%D0%B8%D1%89%D0%B0+OR+%D0%B8%D0%BF%D0%BE%D1%82%D0%B5%D0%BA%D0%B8)+(%D0%B1%D1%80%D0%BE%D0%BA%D0%B5%D1%80%D0%B8+OR+%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B8+OR+%D1%86%D0%B5%D0%BD%D0%B8)+(%D0%91%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D0%B8%D1%8F+OR+%D0%A1%D0%BE%D1%84%D0%B8%D1%8F+OR+%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2+OR+%D0%92%D0%B0%D1%80%D0%BD%D0%B0+OR+%D0%91%D1%83%D1%80%D0%B3%D0%B0%D1%81+OR+%D0%91%D0%9D%D0%91+OR+%D0%9D%D0%A1%D0%98)+when:7d&hl=bg&gl=BG&ceid=BG:bg",
       "status": "ok",
-      "raw_count": 55,
-      "matched_count": 55
+      "raw_count": 26,
+      "matched_count": 26
     },
     {
       "name": "Investor.bg",
@@ -25,12 +25,67 @@
     {
       "name": "Capital.bg",
       "url": "https://www.capital.bg/rss/",
-      "status": "ok",
-      "raw_count": 30,
-      "matched_count": 0
+      "status": "error",
+      "error": "403 Client Error: Forbidden for url: https://www.capital.bg/rss/"
     }
   ],
   "articles": [
+    {
+      "title": "България е трета в ЕС по недостъпно отопление ᐉ Новини от Fakti.bg - Имоти",
+      "published": "2026-12-02T18:51:38+00:00",
+      "source": "Fakti.bg",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOWk5Ia3d5SC15Q194RjB2WEZsb2s3dWhmRjhzNjFUbzlpWllUVlB6eDRVNjZaUk1BTjJGQlMwZ0R4Z1E3SjZ3N3laTFh4U3hzYW5iVEJUNS00V05rbEdCNlI1Y3FmV1FoNUNrUTFXeUVPMDFGb2VBelZsRjZZX1NoUVRR?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "България е трета в ЕС по недостъпно отопление ᐉ Новини от Fakti.bg - Имоти Fakti.bg"
+    },
+    {
+      "title": "Нов супермаркет с паркинг вдигат в Пловдив",
+      "published": "2026-12-02T15:05:00+00:00",
+      "source": "marica.bg",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQM081OTlkWV9EVG5ZMkhMRjNkcTVkMzlwal8zYmhKZWFrSkw5ZGUyTTg1WngwS1YzeWRnczg3LTMydU05ZVhSaFc1UVJqUEVyS3I4WGd1RHF6ZWtFdzFUQmlfSU44UW43NmZLOFlyM3Bia0J3bHRfdEM5Z29VeVhpQU1n0gGHAUFVX3lxTE5kcUI5M25XVV8wRmYzYU5pZEwtWDVzUTBNampFTEwzMjE0REFQYlVwM1J1SzhhZFd6MmhCekdCbFhlUXNqR2MwaGV5cXlBNmd4aERNMlk1YXpBZE1HUkludXBjdS1ndGpHWjdrYkhFU2o1RjRGYm9VR3BCbmpwajJCLUptYUc5aw?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Нов супермаркет с паркинг вдигат в Пловдив marica.bg"
+    },
+    {
+      "title": "Обрат на имотния пазар: Жилищата поскъпват, но купувачите вече не бързат",
+      "published": "2026-12-02T14:35:00+00:00",
+      "source": "Blitz.bg",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVmZuejhyM0ZrYWd2RldwZ0ktcy0yTVh0TnBQSXdqX2V4eHNwcHZJbjVJdzR3MldNcnpPWkZMWi1SenZxQ2t1anZvb0xqenNPTF9YdWprY2xDbENTRVRja2tqRTlYLTlMMC1peWp3SGRTWXJ1aUs2ckwtTmtnWUp0T2c0clJmZ2dpVUxDTzJfcFE4TzNQcG8tYzktaUNzLVBGWWdlbU1ocmtCQjY5TS1iSkFZQm1PQmtudE5tMg?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Обрат на имотния пазар: Жилищата поскъпват, но купувачите вече не бързат Blitz.bg"
+    },
+    {
+      "title": "Дискотека „Спейс“ в Обзор се продава за 1,5 млн. евро",
+      "published": "2026-12-02T13:05:21+00:00",
+      "source": "Fakti.bg",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPd3BxQVBsc2JCU2tVSmFXQ0lBMjR1THIzVE1vWXFhelZJNVRDRF8tOXFMMjZvUHJaNTU4MkN1VzZxN0ZITzVxTHZNRjdEQi1WR3d3LU5IWnA0QUFmdDY1a1F3amo0SVZobi05TUcxR081ZVp4d3dtVmRLSk9LeG5Rd3M4ZS1RLXM?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Дискотека „Спейс“ в Обзор се продава за 1,5 млн. евро Fakti.bg"
+    },
+    {
+      "title": "По 711 евро за квадрат: На какви цени Пловдив продава общинските си жилища",
+      "published": "2026-12-02T12:26:33+00:00",
+      "source": "Под Тепето",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOX29pbjNoS2tXcDlya1k5dUliRjlCalRPbkRzQzdFZk1tREVkamhEcF8tVE1uMlZoenNnVmluMnFCRFJaYy1kbnYzVVk1ZWJrWTl2R2p3dGtReGR1SDBFaXhHMHJidTJJR21QTF9DSFZHQ21vX21PeEJwdk1HX3pONWwzUGMzbk9qYVAteGpKeGtXM1ZfNXJndFNmS25VZHpGRDJ1RXR2T1BHcnJYdEE?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "По 711 евро за квадрат: На какви цени Пловдив продава общинските си жилища Под Тепето"
+    },
+    {
+      "title": "Апартаменти за по 300 000 евро, а пред тях…",
+      "published": "2026-12-02T12:02:00+00:00",
+      "source": "24rodopi.com",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9faTY4VTAwbUtyYlFVSFlqU2paZXl6T2JIWlNFNFdvVlVvTFdlLWZyX29VSEVmSG0zdF9wcWRwRS1WTEc3aVhGVGJHWUVaQ04yWmpvd0xDQ0VrRXZHenBn?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Апартаменти за по 300 000 евро, а пред тях… 24rodopi.com"
+    },
+    {
+      "title": "ДДС при недвижими имоти: Какво се променя за физическите лица",
+      "published": "2026-12-02T07:00:00+00:00",
+      "source": "Капитал",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPeThvQmNUU25VMy1pZjBFeUhFa0xwV012ZmY1Q2ZLUGliX0NEMU5xT3FJalFVMEpvWUd6ZmpfQ09qUlRPa1VzM3NqeldZZU1GT1hiMUhkaHZpa1JOdVVtNmY4UVEtc2lXYjVHZmdDOFV4dWdoemd3RjU4R3k2NDEzeHJFeFNwSlhLT1VNck91WFlLMS1udUFzd1VGVjV3cko4ZUhubk12SEdVMjZN?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "ДДС при недвижими имоти: Какво се променя за физическите лица Капитал"
+    },
     {
       "title": "ERP.BG представи приложение за управление на имотни сделки и плащания",
       "published": "2026-12-01T17:52:17+00:00",
@@ -38,62 +93,6 @@
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE94ejFrdWd2U3YzczJHZFQtdGlhQ2tva3pvSHVsamRwc0tqbTRDd3VSMUNFRHdiajVaN3o3cmkySzIwbjd0aGowTlZjQ01kYkJLT25PN0xacWxaMGFvRWhXRzVQM1NYNlV5WDBv?oc=5",
       "extraction_method": "rss_summary",
       "text": "ERP.BG представи приложение за управление на имотни сделки и плащания Techtrends.bg"
-    },
-    {
-      "title": "„Продължаваме промяната“ предупреждава за рецесия и критикува кабинета на Румен Радев",
-      "published": "2026-12-01T17:00:33+00:00",
-      "source": "Novinata.bg",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPV3oyRDV5RFh5RDlDOVFZNjB0TUw2RmhpU1p4bmRXdzVYWjZfamVWb2ZuR2h3dDdBZEp4Y05JSXZISzh2WnYyNGtPR0Jtb2ZoRlZNSnljZzRyemlHZmVXRjBYT29kY3NLSVUwR19IazZ6Z2hZUHJaUGZxY19xbUxUckpIUEJDUWFpNTBoZ210azlMMHJsN0lPUU5DNmhJTXpZMEM4?oc=5",
-      "extraction_method": "rss_summary",
-      "text": "„Продължаваме промяната“ предупреждава за рецесия и критикува кабинета на Румен Радев Novinata.bg"
-    },
-    {
-      "title": "Всички индекси на БФБ приключиха днешната сесия на отрицателна територия",
-      "published": "2026-12-01T16:12:07+00:00",
-      "source": "Утро Русе",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE56QU9WWEdtd2g5ZHQyRmlDS0pBR1BMdmNxWTdFU1QtSXFVTTdkYjhmdTJoekZCYWRCQWNmX2lBejhKQXR1X1RHZFIxbnlnd9IBSEFVX3lxTE9lV2k0WFAzVnl2V2tVUWMyYlprTXRmNFhfeTdRZDBiTlhSWENXRGdLZ0QwOHp4UTV1dFdFQ29qa2wxSHJIT1kwRg?oc=5",
-      "extraction_method": "rss_summary",
-      "text": "Всички индекси на БФБ приключиха днешната сесия на отрицателна територия Утро Русе"
-    },
-    {
-      "title": "Наемите в Бургас с нов парадокс: 800 евро за двустаен в кв. Ветрен, 300 в „Меден рудник“",
-      "published": "2026-12-01T15:48:31+00:00",
-      "source": "Флагман.Бг",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5LbzdpeGY2amZoYXRrQUtQazJGZTFGMEFBQ3ZVSjIzNHdvVzFvdEcyekJOdjNLY3V5S0NrblBRbjgzN3htWmtjOFRLNFcwcDh1WDlBaHdJcmUxUnps0gFcQVVfeXFMTktvN2l4ZjZqZmhhdGtBS1BrMkZlMUYwQUFDdlVKMjM0d29XMW90RzJ6Qk52M0tjdXlLQ2tuUFFuODM3eG1aa2M4VEs0VzBwOHVYOUFod0lyZTFSemw?oc=5",
-      "extraction_method": "rss_summary",
-      "text": "Наемите в Бургас с нов парадокс: 800 евро за двустаен в кв. Ветрен, 300 в „Меден рудник“ Флагман.Бг"
-    },
-    {
-      "title": "Цените на жилищата във Великобритания замръзнаха",
-      "published": "2026-12-01T13:37:00+00:00",
-      "source": "Fakti.bg",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPY1dBVjlVckVVelpTbWFNZ2xEVm5TZ3ItNzZlemkxeVNWdlNYVVYtRTQ3am11Xy1vVmF6MU9fck0wY1gzM0p5OERvZ1BETGNUWEU3T3pUUFJrRXRnU0sxamN5SWNQajRmR3F0bGhkTDFuNy1uZTFtTERaUFRfbl96bEFCYnZ5cmJYVTBGWGt3?oc=5",
-      "extraction_method": "rss_summary",
-      "text": "Цените на жилищата във Великобритания замръзнаха Fakti.bg"
-    },
-    {
-      "title": "Бавно поскъпване на жилищата в Германия ᐉ Новини от Fakti.bg - Имоти",
-      "published": "2026-12-01T13:21:00+00:00",
-      "source": "Fakti.bg",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQUUZ6MS1MM1dCYkMtdV9ITkpfMnAwSmFqblZlV01WZ1psSW1RRkFxMm4xNjJvald4YUQxYnpCTHlQcm9CeWlPZzdnb1VlZi1QVmxsalF5Tjl1ZTJqcDgtTDlCY1l6OUIyRlVNUUtwUXZBUkJ1WE1qbFdQSVkzQnF3RXlR?oc=5",
-      "extraction_method": "rss_summary",
-      "text": "Бавно поскъпване на жилищата в Германия ᐉ Новини от Fakti.bg - Имоти Fakti.bg"
-    },
-    {
-      "title": "\"Евростат\": Българинът купува първото си жилище на 32 години",
-      "published": "2026-12-01T11:12:40+00:00",
-      "source": "Вестник \"ДУМА\"",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxObEIzX21uUVVibDc3MTJVOVgyUW10dHNFaGNZdDZpUTV5NG44TjZ3TzBmcXhnTDFiMjJVbmY1b1hOUlJmVzhrNy03ZGp1MW5rRUlnQXY0aWhFbzZEdTFLejBzaDdqLTJZRGNFdktpVnNOX0UzRUlOWUhpSllwNTdtYV9GYkRacERPQVBkMQ?oc=5",
-      "extraction_method": "rss_summary",
-      "text": "\"Евростат\": Българинът купува първото си жилище на 32 години Вестник \"ДУМА\""
-    },
-    {
-      "title": "Нови правила за имотите: Кога ще се налага регистрация по ДДС?",
-      "published": "2026-12-01T09:35:31+00:00",
-      "source": "Darik.bg",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdHZNV0cyUU41NFRDeWh5RmlTb2xsNWRtcG1NNUVGdE50bmR0N3pRYkowb1NIa2RjY2dWamFhUHVtZ0NGczVwUzBSU09QNzdhbUZtVkpIQk5JdjRkdWF1SkhWcHdIOGpIY1lCZUtfbU1aT2tVOU9aaGhZU1VRTVNwRDJzYWpWZjNhU3RoZHVoR3A1OXZ1?oc=5",
-      "extraction_method": "rss_summary",
-      "text": "Нови правила за имотите: Кога ще се налага регистрация по ДДС? Darik.bg"
     },
     {
       "title": "Жилищната криза в Европа и къде е България?",
@@ -120,14 +119,6 @@
       "text": "Има добри възможности за инвестиции в жилища Труд"
     },
     {
-      "title": "Продажбата на личен имот не означава автоматично 20% ДДС: Кого засягат новите правила?",
-      "published": "2026-11-30T18:00:00+00:00",
-      "source": "TrafficNews",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOa2xsRGxha3dMd1dfZWMwWFBJSTBBMk5IdXY1Z0wtU2dfWlU2ZnllZXZyZmdLMjlhNG5HcTBsRHNIcWpQbi1FVEZZSDlGTkJnSU95QW54TnFpZlNjZml6NVdtbS1jc3lYX2c0WE15ZkgzdE96RmFvRWpvZUVLUFB1a1I5Vkg0WWR5M3ZQM0hrTDBkYzZqUHA1dEgzWQ?oc=5",
-      "extraction_method": "rss_summary",
-      "text": "Продажбата на личен имот не означава автоматично 20% ДДС: Кого засягат новите правила? TrafficNews"
-    },
-    {
       "title": "Ще променят ли пазара на имоти новите ДДС правила?",
       "published": "2026-11-30T14:43:38+00:00",
       "source": "БНР Новини",
@@ -150,6 +141,14 @@
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWWFiOWQ2a1BtR3lybXdQazVjbDduN1d0Q3FzbHZmNVpTeDgtcm05SWo0NTAxcXhrdXdFUnR3QVUzU0ZYRXB4ZmNDWHBvMkxlMXBmNnpOSHNLSkJuODA4aWpzZW5oY3hSRUlvS09tZXVQNHl4NWIzTWlXUHJUd3RlSjlldVl5YTh2QU1hanJGWHNGZDhMYzI5eDRPdUg?oc=5",
       "extraction_method": "rss_summary",
       "text": "ПБ: Ще сложим ред в имотния бранш, няма да спрем само с ДДС Mediapool.bg"
+    },
+    {
+      "title": "72 имота в столицата са на публична продан при частните съдебни изпълнители, 21 от тях са апартаменти",
+      "published": "2026-11-30T13:13:00+00:00",
+      "source": "Stolica.bg",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQVUtYdDQ2NWl1S0FraUpENzRtUDB5VDBsNk5ZdVBCTW50c0VYMFVWem1VSzlQM3dfMlFHUHdLS1BETWRhbS13dWpaNzZvYU10VUFvSS00dEpBb3pWWWtqSGxxTTJCYW5BdEhJYllxVGpDM2c1b2t1RXRXN1BqUWdvOFhHLWhfbU9GcGY1ZkRZZ0JpR0pVNGc0QV9PVmlzRTVuZm5oSkw2VEtPOTFBVHB3T2pzQzAzdGU1N241Q2hFR1RUbDJNZm55LQ?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "72 имота в столицата са на публична продан при частните съдебни изпълнители, 21 от тях са апартаменти Stolica.bg"
     }
   ]
 }

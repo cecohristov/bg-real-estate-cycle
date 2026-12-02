@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-01T22:05:49.265661+00:00",
+  "fetched_at": "2026-12-02T22:05:14.261958+00:00",
   "mode": "weekly",
   "days_window": 14,
   "total_posts": 0,
@@ -45,14 +45,15 @@
     {
       "source": "BG-Mamma",
       "url": "https://www.bg-mamma.com/?board=108.0",
-      "status": "error",
-      "error": "404 Client Error: Not Found for url: https://www.bg-mamma.com/?board=108"
+      "status": "blocked",
+      "error": "HTTP 403"
     },
     {
       "source": "HardwareBG",
       "url": "https://hardwarebg.com/forum/external.php?type=RSS2",
-      "status": "error",
-      "error": "HTTPSConnectionPool(host='hardwarebg.com', port=443): Read timed out. (read timeout=15)"
+      "method": "rss",
+      "status": "ok",
+      "count": 1
     }
   ],
   "posts": []
