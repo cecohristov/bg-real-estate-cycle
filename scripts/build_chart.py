@@ -294,7 +294,7 @@ def render_imot_section(imot_drops: dict | None) -> str:
         <div class="imot-stat"><span class="imot-lbl">Варна</span><strong>{fmt_city(varna)}</strong></div>
         <div class="imot-stat"><span class="imot-lbl">Бургас</span><strong>{fmt_city(burgas)}</strong></div>
       </div>
-      <div class="chart-wrap">
+      <div class="chart-wrap" id="imotWrap">
         <svg id="imotChart" viewBox="0 0 1040 240" aria-label="Imot.bg имоти с падащи цени"></svg>
       </div>
       {samples_html}
@@ -396,8 +396,17 @@ def build_html_dashboard(
     .legend-item {{ display: inline-flex; align-items: center; gap: 7px; }}
     .swatch {{ width: 14px; height: 4px; border-radius: 2px; display: inline-block; }}
     .band-chip {{ padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; border: 1px solid var(--border); }}
-    .chart-wrap {{ position: relative; width: 100%; overflow-x: auto; }}
-    svg {{ width: 100%; height: auto; display: block; min-width: 720px; }}
+    .chart-wrap {{ position: relative; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }}
+    .table-wrap {{ width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }}
+    svg {{ width: 100%; height: auto; display: block; }}
+    #cycleChart {{ min-width: 680px; }}
+    #imotChart {{ min-width: 520px; }}
+    .mobile-hint {{ display: none; color: var(--muted); font-size: 0.78rem; margin-top: 6px; }}
+    @media (max-width: 640px) {{
+      body {{ padding: 12px; }}
+      .card {{ padding: 14px; }}
+      .mobile-hint {{ display: block; }}
+    }}
     .tooltip {{
       position: fixed;
       pointer-events: none;
@@ -501,9 +510,10 @@ def build_html_dashboard(
         <span class="band-chip" style="background:rgba(249,115,22,0.14); color:#fdba74;">3.0–4.0 Еуфория / Късен бум</span>
         <span class="band-chip" style="background:rgba(239,68,68,0.14); color:#fca5a5;">4.0–5.0 Връх / Стагнация → Паника</span>
       </div>
-      <div class="chart-wrap">
+      <div class="chart-wrap" id="cycleWrap">
         <svg id="cycleChart" viewBox="0 0 1040 420" aria-label="Графика на индекса"></svg>
       </div>
+      <div class="mobile-hint">← Плъзнете наляво за по-стари месеци</div>
     </section>
     {imot_section_html}
 
@@ -516,19 +526,21 @@ def build_html_dashboard(
           <button class="btn" onclick="sortTable('social_index')">По социален индекс</button>
         </div>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Месец</th>
-            <th>Медиен</th>
-            <th>Социален</th>
-            <th>Фаза (Мински)</th>
-            <th>Източници</th>
-            <th>Резюме и водещо заглавие</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Месец</th>
+              <th>Медиен</th>
+              <th>Социален</th>
+              <th>Фаза (Мински)</th>
+              <th>Източници</th>
+              <th>Резюме и водещо заглавие</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
     </section>
     {latest_news_html}
   </div>
@@ -679,6 +691,8 @@ def build_html_dashboard(
 
     drawChart();
     renderTable([...DATA].reverse());
+    const cycleWrap = document.getElementById("cycleWrap");
+    if (cycleWrap) cycleWrap.scrollLeft = cycleWrap.scrollWidth;
 
     const IMOT_DATA = {safe_imot_json};
     function drawImotChart() {{
@@ -764,6 +778,8 @@ def build_html_dashboard(
       }});
     }}
     drawImotChart();
+    const imotWrap = document.getElementById("imotWrap");
+    if (imotWrap && IMOT_DATA.length >= 2) imotWrap.scrollLeft = imotWrap.scrollWidth;
   </script>
 </body>
 </html>

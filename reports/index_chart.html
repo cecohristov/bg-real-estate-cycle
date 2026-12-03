@@ -62,8 +62,17 @@
     .legend-item { display: inline-flex; align-items: center; gap: 7px; }
     .swatch { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
     .band-chip { padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; border: 1px solid var(--border); }
-    .chart-wrap { position: relative; width: 100%; overflow-x: auto; }
-    svg { width: 100%; height: auto; display: block; min-width: 720px; }
+    .chart-wrap { position: relative; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    svg { width: 100%; height: auto; display: block; }
+    #cycleChart { min-width: 680px; }
+    #imotChart { min-width: 520px; }
+    .mobile-hint { display: none; color: var(--muted); font-size: 0.78rem; margin-top: 6px; }
+    @media (max-width: 640px) {
+      body { padding: 12px; }
+      .card { padding: 14px; }
+      .mobile-hint { display: block; }
+    }
     .tooltip {
       position: fixed;
       pointer-events: none;
@@ -167,9 +176,10 @@
         <span class="band-chip" style="background:rgba(249,115,22,0.14); color:#fdba74;">3.0–4.0 Еуфория / Късен бум</span>
         <span class="band-chip" style="background:rgba(239,68,68,0.14); color:#fca5a5;">4.0–5.0 Връх / Стагнация → Паника</span>
       </div>
-      <div class="chart-wrap">
+      <div class="chart-wrap" id="cycleWrap">
         <svg id="cycleChart" viewBox="0 0 1040 420" aria-label="Графика на индекса"></svg>
       </div>
+      <div class="mobile-hint">← Плъзнете наляво за по-стари месеци</div>
     </section>
     
     <section class="card">
@@ -187,7 +197,7 @@
         <div class="imot-stat"><span class="imot-lbl">Варна</span><strong>49 (-5.77%)</strong></div>
         <div class="imot-stat"><span class="imot-lbl">Бургас</span><strong>8 (-6.05%)</strong></div>
       </div>
-      <div class="chart-wrap">
+      <div class="chart-wrap" id="imotWrap">
         <svg id="imotChart" viewBox="0 0 1040 240" aria-label="Imot.bg имоти с падащи цени"></svg>
       </div>
       <ul class="news-list" style="margin-top:12px;"><li><div class="news-title">2-СТАЕН, град София, Павлово</div><div class="news-meta">175000 € → <strong>170000 €</strong> <span class="drop-pct">-2.85%</span></div></li><li><div class="news-title">ГАРАЖ, ПАРКОМЯСТО, град Пловдив, Къ...</div><div class="news-meta">35000 € → <strong>33000 €</strong> <span class="drop-pct">-5.71%</span></div></li><li><div class="news-title">МНОГОСТАЕН, град София, Лозенец</div><div class="news-meta">385000 € → <strong>355000 €</strong> <span class="drop-pct">-7.79%</span></div></li><li><div class="news-title">КЪЩА, област Варна, с. Нова Шипка</div><div class="news-meta">29000 € → <strong>24900 €</strong> <span class="drop-pct">-14.13%</span></div></li><li><div class="news-title">3-СТАЕН, град София, Център</div><div class="news-meta">370000 € → <strong>359000 €</strong> <span class="drop-pct">-2.97%</span></div></li><li><div class="news-title">2-СТАЕН, град Варна, Автогара</div><div class="news-meta">119900 € → <strong>114900 €</strong> <span class="drop-pct">-4.17%</span></div></li></ul>
@@ -202,19 +212,21 @@
           <button class="btn" onclick="sortTable('social_index')">По социален индекс</button>
         </div>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Месец</th>
-            <th>Медиен</th>
-            <th>Социален</th>
-            <th>Фаза (Мински)</th>
-            <th>Източници</th>
-            <th>Резюме и водещо заглавие</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Месец</th>
+              <th>Медиен</th>
+              <th>Социален</th>
+              <th>Фаза (Мински)</th>
+              <th>Източници</th>
+              <th>Резюме и водещо заглавие</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
     </section>
     
     <section class="card">
@@ -374,6 +386,8 @@
 
     drawChart();
     renderTable([...DATA].reverse());
+    const cycleWrap = document.getElementById("cycleWrap");
+    if (cycleWrap) cycleWrap.scrollLeft = cycleWrap.scrollWidth;
 
     const IMOT_DATA = [{"date": "2026-12-02", "fetched_at": "2026-12-03T00:05:33.547877+02:00", "bg": {"count": 398, "avg_drop_pct": -5.71, "max_drop_pct": -23.25}, "sofia": {"count": 141, "avg_drop_pct": -4.78, "max_drop_pct": -16.98}, "plovdiv": {"count": 53, "avg_drop_pct": -5.31, "max_drop_pct": -22.14}, "varna": {"count": 49, "avg_drop_pct": -5.77, "max_drop_pct": -13.32}, "burgas": {"count": 8, "avg_drop_pct": -6.05, "max_drop_pct": -20.83}}];
     function drawImotChart() {
@@ -459,6 +473,8 @@
       });
     }
     drawImotChart();
+    const imotWrap = document.getElementById("imotWrap");
+    if (imotWrap && IMOT_DATA.length >= 2) imotWrap.scrollLeft = imotWrap.scrollWidth;
   </script>
 </body>
 </html>
