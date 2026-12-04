@@ -186,21 +186,21 @@
       <div class="table-controls">
         <div>
           <strong>Imot.bg — Имоти с падащи цени (ежедневен пулс)</strong>
-          <div class="meta-pill">Разпределение по градове днес (ежедневният тренд се трупа всяка вечер в 20:30 UTC) • Последна снимка: 2026-12-02</div>
+          <div class="meta-pill">Ежедневен тренд (България и София) • Последна снимка: 2026-12-04</div>
         </div>
         <a class="btn" style="text-decoration:none;" href="https://www.imot.bg/imoti-s-padashti-ceni" target="_blank" rel="noopener noreferrer">Виж в imot.bg</a>
       </div>
       <div class="imot-stats">
-        <div class="imot-stat"><span class="imot-lbl">България днес</span><strong>398 (-5.71%)</strong></div>
-        <div class="imot-stat"><span class="imot-lbl">София</span><strong>141 (-4.78%)</strong></div>
-        <div class="imot-stat"><span class="imot-lbl">Пловдив</span><strong>53 (-5.31%)</strong></div>
-        <div class="imot-stat"><span class="imot-lbl">Варна</span><strong>49 (-5.77%)</strong></div>
-        <div class="imot-stat"><span class="imot-lbl">Бургас</span><strong>8 (-6.05%)</strong></div>
+        <div class="imot-stat"><span class="imot-lbl">България днес</span><strong>137 (-8.28%)</strong></div>
+        <div class="imot-stat"><span class="imot-lbl">София</span><strong>34 (-4.59%)</strong></div>
+        <div class="imot-stat"><span class="imot-lbl">Пловдив</span><strong>17 (-5.81%)</strong></div>
+        <div class="imot-stat"><span class="imot-lbl">Варна</span><strong>18 (-6.84%)</strong></div>
+        <div class="imot-stat"><span class="imot-lbl">Бургас</span><strong>16 (-5.13%)</strong></div>
       </div>
       <div class="chart-wrap" id="imotWrap">
         <svg id="imotChart" viewBox="0 0 1040 240" aria-label="Imot.bg имоти с падащи цени"></svg>
       </div>
-      <ul class="news-list" style="margin-top:12px;"><li><div class="news-title">2-СТАЕН, град София, Павлово</div><div class="news-meta">175000 € → <strong>170000 €</strong> <span class="drop-pct">-2.85%</span></div></li><li><div class="news-title">ГАРАЖ, ПАРКОМЯСТО, град Пловдив, Къ...</div><div class="news-meta">35000 € → <strong>33000 €</strong> <span class="drop-pct">-5.71%</span></div></li><li><div class="news-title">МНОГОСТАЕН, град София, Лозенец</div><div class="news-meta">385000 € → <strong>355000 €</strong> <span class="drop-pct">-7.79%</span></div></li><li><div class="news-title">КЪЩА, област Варна, с. Нова Шипка</div><div class="news-meta">29000 € → <strong>24900 €</strong> <span class="drop-pct">-14.13%</span></div></li><li><div class="news-title">3-СТАЕН, град София, Център</div><div class="news-meta">370000 € → <strong>359000 €</strong> <span class="drop-pct">-2.97%</span></div></li><li><div class="news-title">2-СТАЕН, град Варна, Автогара</div><div class="news-meta">119900 € → <strong>114900 €</strong> <span class="drop-pct">-4.17%</span></div></li></ul>
+      <ul class="news-list" style="margin-top:12px;"><li><div class="news-title">МЕЗОНЕТ, град София, Банишора</div><div class="news-meta">450000 € → <strong>348000 €</strong> <span class="drop-pct">-22.66%</span></div></li><li><div class="news-title">3-СТАЕН, град Враца, Дъбника</div><div class="news-meta">95000 € → <strong>93000 €</strong> <span class="drop-pct">-2.10%</span></div></li><li><div class="news-title">3-СТАЕН, град Варна, Автогара</div><div class="news-meta">107000 € → <strong>100000 €</strong> <span class="drop-pct">-6.54%</span></div></li><li><div class="news-title">3-СТАЕН, град Варна, Владислав Варн...</div><div class="news-meta">139990 € → <strong>134990 €</strong> <span class="drop-pct">-3.57%</span></div></li><li><div class="news-title">ВИЛА, град Шумен, м-т Под Манастира</div><div class="news-meta">68000 € → <strong>64000 €</strong> <span class="drop-pct">-5.88%</span></div></li><li><div class="news-title">3-СТАЕН, град София, Малинова долин...</div><div class="news-meta">319999 € → <strong>299500 €</strong> <span class="drop-pct">-6.40%</span></div></li></ul>
     </section>
 
     <section class="card">
@@ -389,7 +389,7 @@
     const cycleWrap = document.getElementById("cycleWrap");
     if (cycleWrap) cycleWrap.scrollLeft = cycleWrap.scrollWidth;
 
-    const IMOT_DATA = [{"date": "2026-12-02", "fetched_at": "2026-12-03T00:05:33.547877+02:00", "bg": {"count": 398, "avg_drop_pct": -5.71, "max_drop_pct": -23.25}, "sofia": {"count": 141, "avg_drop_pct": -4.78, "max_drop_pct": -16.98}, "plovdiv": {"count": 53, "avg_drop_pct": -5.31, "max_drop_pct": -22.14}, "varna": {"count": 49, "avg_drop_pct": -5.77, "max_drop_pct": -13.32}, "burgas": {"count": 8, "avg_drop_pct": -6.05, "max_drop_pct": -20.83}}];
+    const IMOT_DATA = [{"date": "2026-12-02", "fetched_at": "2026-12-03T00:05:33.547877+02:00", "bg": {"count": 398, "avg_drop_pct": -5.71, "max_drop_pct": -23.25}, "sofia": {"count": 141, "avg_drop_pct": -4.78, "max_drop_pct": -16.98}, "plovdiv": {"count": 53, "avg_drop_pct": -5.31, "max_drop_pct": -22.14}, "varna": {"count": 49, "avg_drop_pct": -5.77, "max_drop_pct": -13.32}, "burgas": {"count": 8, "avg_drop_pct": -6.05, "max_drop_pct": -20.83}}, {"date": "2026-12-04", "fetched_at": "2026-12-04T12:23:49.603010+02:00", "bg": {"count": 137, "avg_drop_pct": -8.28, "max_drop_pct": -25.0}, "sofia": {"count": 34, "avg_drop_pct": -4.59, "max_drop_pct": -22.66}, "plovdiv": {"count": 17, "avg_drop_pct": -5.81, "max_drop_pct": -21.9}, "varna": {"count": 18, "avg_drop_pct": -6.84, "max_drop_pct": -32.0}, "burgas": {"count": 16, "avg_drop_pct": -5.13, "max_drop_pct": -20.51}}];
     function drawImotChart() {
       const imotSvg = document.getElementById("imotChart");
       if (!imotSvg || !IMOT_DATA.length) return;
