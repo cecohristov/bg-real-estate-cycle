@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-06T01:50:46.214614+00:00",
+  "fetched_at": "2026-12-13T08:49:24.919985+00:00",
   "days_window": 7,
   "article_count": 15,
   "feeds_status": [
@@ -7,8 +7,8 @@
       "name": "Google News BG",
       "url": "https://news.google.com/rss/search?q=(%D0%B8%D0%BC%D0%BE%D1%82%D0%B8+OR+%D0%B6%D0%B8%D0%BB%D0%B8%D1%89%D0%B0+OR+%D0%B8%D0%BF%D0%BE%D1%82%D0%B5%D0%BA%D0%B8)+(%D0%B1%D1%80%D0%BE%D0%BA%D0%B5%D1%80%D0%B8+OR+%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B8+OR+%D1%86%D0%B5%D0%BD%D0%B8)+(%D0%91%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D0%B8%D1%8F+OR+%D0%A1%D0%BE%D1%84%D0%B8%D1%8F+OR+%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2+OR+%D0%92%D0%B0%D1%80%D0%BD%D0%B0+OR+%D0%91%D1%83%D1%80%D0%B3%D0%B0%D1%81+OR+%D0%91%D0%9D%D0%91+OR+%D0%9D%D0%A1%D0%98)+when:7d&hl=bg&gl=BG&ceid=BG:bg",
       "status": "ok",
-      "raw_count": 50,
-      "matched_count": 48
+      "raw_count": 65,
+      "matched_count": 64
     },
     {
       "name": "Investor.bg",
@@ -25,130 +25,131 @@
     {
       "name": "Capital.bg",
       "url": "https://www.capital.bg/rss/",
-      "status": "error",
-      "error": "403 Client Error: Forbidden for url: https://www.capital.bg/rss/"
+      "status": "ok",
+      "raw_count": 30,
+      "matched_count": 1
     }
   ],
   "articles": [
     {
-      "title": "Добромир Ганев пред varnenskoutro.bg: Конфликтът САЩ-Иран повлия много повече на пазара на имоти, отколкото влизането ни в еврозоната",
-      "published": "2026-12-05T11:58:59+00:00",
-      "source": "Варненско Утро",
-      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQYjBGUnhzNjEtTl9IQ2tIdF9YNjJvSi1fQjB1ek13cUpGMlFnRHdPS2ZGTG93X0pFdmhrdk9FM045V3hoajRGS1NjaVdySWZaZ2dJOXV1QUhrWGpXOHJFUjM4cVY4cEwyd1YxZVlja3FSaDd5eW9IOUJ6WElweU05eWVOWGh3dFFYSDljY0dwWllHUVZWVU5BSG01TUVVNi1mZi1xT2FDNVFLWEFob2dVU250OXZnM1ozNndlZEE0WHliR0d0UUdScXhzUVVKUFhUMVlaM3FmZTc2a1hGaFVfOWZvVTlESUZVZXFjVkRzX1ozWTg?oc=5",
+      "title": "Над 200 свободни двустайни апартамента в два софийски квартала: Как се променя пазарът на наеми",
+      "published": "2026-12-13T07:16:02+00:00",
+      "source": "Дарик Бизнес Ревю",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWVRNZjJpUmFMNmhwYmx4c0pIWG5lMWdTX3l3OEZEZjQ3b0s2cTJ4TlpZQzkyN28zNEhDRDZodFZyeGZtcHRZMXNFUkFIR3Faa0tQaUUzVW1JY0FPVGgzOW0wM0VSQWFNemo1YXhIZEpmY2hqQXNZa1RuUGlRbmc5MWRONnJNWWE0TUpsT3JJN1VRTHMxLThTcGR0ak1kRC0tVG15b0FsWnN0ZXBROE03WEFPZVllRHdseFRmYQ?oc=5",
       "extraction_method": "rss_summary",
-      "text": "Добромир Ганев пред varnenskoutro.bg: Конфликтът САЩ-Иран повлия много повече на пазара на имоти, отколкото влизането ни в еврозоната Варненско Утро"
+      "text": "Над 200 свободни двустайни апартамента в два софийски квартала: Как се променя пазарът на наеми Дарик Бизнес Ревю"
     },
     {
-      "title": "Повишават таксата за скица на поземлен имот и на сграда ᐉ Новини от Fakti.bg - Имоти",
-      "published": "2026-12-05T09:37:00+00:00",
-      "source": "Fakti.bg",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPR1N1ODB5ZUxiUktBT1ZENGtUMTQ1WlZqWnptbm5Kc0wycGtlNlJJUm5xZTV4WV82Wnk5X0tYM01kNXJKSkJsYk12U3otaXdkeW1GaVNGcHJCUW14QThpTXV5QnpjLVhLQ1B1cmRsMno5NGVVNUdnV2JLRnd1QXRzTXRiN29mbEFlbk5YVUo1ZE5nQTAzQVE?oc=5",
+      "title": "Живот в под 20 квадратни метра: Бум на микрожилищата в държава с над 100 000 българи",
+      "published": "2026-12-13T07:00:00+00:00",
+      "source": "Money.bg",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPOFFWbm5lZUtvVDE3cU1JSGk2ZTlvbTAxT1pHdDJvZkRTRFlESDA5RVJfdEs3Y0hQaE5rVlphLUdaalR3WFk2Rl9fUi1oUkVuUnNIUS1zRG9FeU5EMnlGTWswdnQ2ZHlvU0VITHJLbW1nUmNxZVA4Q041MmUzUG80YkhfcVR0N2ttT3pMcHJQZ19icVFVd0RBMXlMRXNlbERRNDQ5b3lKVnZlMGY2WHhaZjNVR0VURU96X21V?oc=5",
       "extraction_method": "rss_summary",
-      "text": "Повишават таксата за скица на поземлен имот и на сграда ᐉ Новини от Fakti.bg - Имоти Fakti.bg"
+      "text": "Живот в под 20 квадратни метра: Бум на микрожилищата в държава с над 100 000 българи Money.bg"
     },
     {
-      "title": "Нови цени за документите от кадастъра, хартиеното копие ще струва 5 евро",
-      "published": "2026-12-05T08:32:31+00:00",
+      "title": "Лесопарк в Банкя и „Камбаните“ в Младост са сред шестте плана за имоти пред СОС на 17 декември",
+      "published": "2026-12-13T01:41:00+00:00",
+      "source": "Stolica.bg",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQU1pfXzdZWVh2VllTcktnbHFVNVJOY2VxUTE0S1ZGZUY4UU1oUTVOSUxVSko5Q01KQXNTR2J0bXplWWVtU1MwQjZRcmVnbWVNdnZ5bFMtOTBSY0NCT2NTVlFkWkRtNUs0Q1ltNy11ckhNVjlWTFE0U2lIQ0VnVmt3aHk3ZDJNYWlUTGFmZ3BtVlVhMEx0Q0twOTJZaW1GU3U1SlJkU1ZvU0NYM1ZLYzlzMklVbDVIeXdFd1ZxUXNVNkZ5M0x4NlFYNXZwVmJRcUZQUkd6SA?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Лесопарк в Банкя и „Камбаните“ в Младост са сред шестте плана за имоти пред СОС на 17 декември Stolica.bg"
+    },
+    {
+      "title": "Финансист разкри истината за БНБ и имотния пазар",
+      "published": "2026-12-12T21:05:52+00:00",
       "source": "Стандарт нюз",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQTENfanNMMzFUVW1zSVgycmdPQXBwd2djWkJWNjRCRHpGaGNhcmlFUng1VHoxRWE3X3NCbDBnMlpGa2NLVlhpcDlucWd5VFFEV3lGaXluTHB4cm52a1JSRUdhQWNFRlFTd3hpWlJkWXJINmVIZU1wQnZNaHVfNTlQN0REOWl5ZDcxZ0w4MF9LaUo1X2tHYjlGNllIZEpFQ29oYTNtLXhaUUpOcDhlcVJLRDltS2U4WV9rV0lIOEtVQ0c1N3haZTcxTjliVWxaNkdF?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQckp3U0o5bU1Hd2RxUTRwbzNsc3pRRDhnLUNqWGJDOXpTYjlPYUdJVm9mR0lkanpaTVhkQ2MxcnpIa0dSbWhTM085UGVZanhObUo0b2diNkpBSlBtMnNySDltVzZqOXpHVTJhWGNBZGZGY2dLZzdNYUhZNEtWc2J2c0Z3TDRDRlFVdGZrdzRIYk1fSkUyTElQVElOaEhEdw?oc=5",
       "extraction_method": "rss_summary",
-      "text": "Нови цени за документите от кадастъра, хартиеното копие ще струва 5 евро Стандарт нюз"
+      "text": "Финансист разкри истината за БНБ и имотния пазар Стандарт нюз"
     },
     {
-      "title": "БФБ отчете близо 138,7 млн. евро оборот през ноември",
-      "published": "2026-12-05T07:35:56+00:00",
-      "source": "Ruse news",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPMW8zRVducnRhSUtVdVJHN2pQR2ljUFJHUXRaa1FpTjUzM05YbU9IVl9LeFlpZEUwVXFmZjl5bkpEeE9PakZNU25vbXhDanBfc1c5T0dMU05mMENJNmtoSndZbzc2RVNhV0FCc1dDanhQTE9zV2MycUdVNTlwalByS01UNEZyQ1ZUcjdoOG1Hb0VmVmV6MEE?oc=5",
-      "extraction_method": "rss_summary",
-      "text": "БФБ отчете близо 138,7 млн. евро оборот през ноември Ruse news"
-    },
-    {
-      "title": "По-скъпи имоти и коли в Румъния: Данъците тръгват нагоре с инфлацията",
-      "published": "2026-12-05T05:26:10+00:00",
-      "source": "bTV Новините",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYWg0UW1tR3JLRzNSaEtUb3NGRVZMcy03bUJaZ01zYkEtaHdrU1JLMzA2MDYzQW16aDhCRVo3ZWozdjAwZTZIOGpCREh4QmNkZS1zaV9vN192YkpZTnBIYlg0dUZxSFQzemMzVTd1Y1NCeGlzODNZazVVb2hpTGV5WTZIUzBvcVBfZmVlTXdGbHJKMlFFVVZZczF5bzdQUnZxWmZfS3J3Yms?oc=5",
-      "extraction_method": "rss_summary",
-      "text": "По-скъпи имоти и коли в Румъния: Данъците тръгват нагоре с инфлацията bTV Новините"
-    },
-    {
-      "title": "Разкошни къщи за 500 000 евро и черква под земята в село до София",
-      "published": "2026-12-05T04:25:00+00:00",
+      "title": "Тайното бижу край София: къщи с дворове, древни могили и парцели от 30 евро за квадрат",
+      "published": "2026-12-12T17:35:00+00:00",
       "source": "Blitz.bg",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxONW51NjZXUnp4ZHA2LXJLajZjS3ZqV0p0RGxIMWZrcmJvbmtDYk1KdGJadEF6U0dZMG54TGVqXzA4RjJPVmlsMHozblBITjhiOWpoQkpVMXB6WkhiR2FyWVdCbnpxZ2NneUYzRXhmVE9pWGZXcTVaVk1XZ0Rha05rYXF2el82TlVHbFFNUDFGZWdja3pjZnJJX3EyZ1hkUmQ5dFRSQ3Y1azRjQmlTYmxyMGRxX2Y?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOYTVFcFF4UTRjRGdXUHNVcVNyaG5xV2RLcEd5bFN3aTRTaFFDa1RSNXNfYkhpa3dXRVh5WTZLTW5JSUJ2MEplTTktYUprMFhIQS1kWjZDZndyMzRucnloTzZ5QlI2dkd1UmpHZnFqMUd1MkRSbll0NXhlbTg4dHl5enB2MnJqNnBCTld4aTdubDRTc2U0UlBwdGdYaTZDNkFqRG9jY2ZxczZRTjhvbEJnMHNQRGxmTWVnZkdpNGtUQkc4TFY0TDlaRU51Nk0?oc=5",
       "extraction_method": "rss_summary",
-      "text": "Разкошни къщи за 500 000 евро и черква под земята в село до София Blitz.bg"
+      "text": "Тайното бижу край София: къщи с дворове, древни могили и парцели от 30 евро за квадрат Blitz.bg"
     },
     {
-      "title": "Георги Шопов, ТОБО Груп: Купувачите на жилища плащат три пъти за инфраструктурата",
-      "published": "2026-12-05T04:00:01+00:00",
-      "source": "Таралеж: Истината има значение",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNX0xZRXVWa3B5TEx5dDlnTWlGRWtBTkJxc1VsZXJDWHVQYTNiNXR6eXdWMFBFSEVER1Z4akZpUUg2b05fLUtENE9OMFk3SU1fbTVNNWRRa29Ib25rUWE4NVVkZF90TGg4X1ljNGNya3UwZU9XUC1iY2hJN2ZZS0g2dVo3RXVoLS1veVlPM200am90clZLSVdvaGJrWWNCVmp2X0Ffbi1yeWk3U1ZLU2FxdA?oc=5",
+      "title": "КЗП провери всички магазини и заведения на летище София заради сигнали за високи цени",
+      "published": "2026-12-12T15:07:00+00:00",
+      "source": "Stolica.bg",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQbl83RkNhWWN4ZU5takdvRHEzZHdjYjNITUlWV0c3X0ZhMzR3UHl5SU5qYnZYallqVEdwZVdJVWhzNWY0Y0pQTnN4NG1Iemgzb1VobGVHTWF5NUJuLXltY1JmeU1OeFVRZXJMMWlONmNlaXZHZHU1MEEyUXlZYnlJUDFyOTA1X0E2UUtXSU5ueWpaQktORmZHSFphdE0wMzBvaU85V25xU0dIdUZ3NFVLUUtwZWszekpMYWpkazVBeWVZSzViZklFSW8zREE?oc=5",
       "extraction_method": "rss_summary",
-      "text": "Георги Шопов, ТОБО Груп: Купувачите на жилища плащат три пъти за инфраструктурата Таралеж: Истината има значение"
+      "text": "КЗП провери всички магазини и заведения на летище София заради сигнали за високи цени Stolica.bg"
     },
     {
-      "title": "Другата жилищна криза в България: Евтини имоти, скъп живот",
-      "published": "2026-12-04T20:39:27+00:00",
+      "title": "Купувате имот през 2027 г.? Седем грешки, които ще ви струват хиляди евро",
+      "published": "2026-12-12T13:00:00+00:00",
+      "source": "Флагман.Бг",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBnOTNza3o0T0xXNGVuRHhETThkWlpaQ2FKbDNCVnltUl9JUklyaUcxWThfcUppUG1YYUI1QkFkNWZsaHU0aktiMEtwOTQ2Z9IBXEFVX3lxTE9tX3g2N0N4VVVfOFBUTFpNRTlmU3ZuYmlJY0dUYWxUU2NMdW5Od2xXb0lVM0c3QkF0UjZ3TG1CaV9wa2xvTXBWQlluelo4OTk0NTBteFVRNVhtTXhs?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Купувате имот през 2027 г.? Седем грешки, които ще ви струват хиляди евро Флагман.Бг"
+    },
+    {
+      "title": "С усмивка, благотворителност и поглед към бъдещето: Коледен бал събра имотния бранш в Бургас",
+      "published": "2026-12-12T11:33:12+00:00",
+      "source": "Черноморски фар",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNQkF6OFZ3Z1U2WTgySk1OQnpVUC12MHdWallha0xnM2RNMW52S19hU3VLNEUxLWtNVm9rMTFfN0kzUkVKRnhOMzBzbkNOLWRRQS1HUlJMd0ZpajJXNmFxOF94WUR2dno1YmtKQk10YU5ieXViZG1zMWRNOXRLcEtuQzhRMXRRVDJnRkVHWFNTOWt2cy1Uem83UDY0S1VJUmtfZTNlUmc5eERDVVZFNEFNVmx4SGZLejNyTUgydWdXSkdvXzVjS2RkNjhOcXZZRnBPYktKVUNR?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "С усмивка, благотворителност и поглед към бъдещето: Коледен бал събра имотния бранш в Бургас Черноморски фар"
+    },
+    {
+      "title": "Бургаските брокери превърнаха коледния си бал в кауза за 7500 евро",
+      "published": "2026-12-12T10:41:11+00:00",
+      "source": "Флагман.Бг",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5UYVZsRGZXenNRQUt6X3pLX2hNa19MTU9UMEthdjM1a0dRWnppVlhfcWJSbUpKZHgyeUNSVktwRmx1dVpSc2pIVzNzOVZzZ9IBXEFVX3lxTFBDOTVWVVZub1EzMWdreE5EU1NXcGtnNGVTV1p3T0FtQVBsdjNXazZnTkw0RzRQay1na3A5TnpJVFlTb3VwREV5RzhfaDFpYUhLZ19qeUhkRDU5Tjl5?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Бургаските брокери превърнаха коледния си бал в кауза за 7500 евро Флагман.Бг"
+    },
+    {
+      "title": "Коледен бал: Брокерите събраха и дариха 7500 евро на ЦОП Бургас",
+      "published": "2026-12-12T09:58:41+00:00",
       "source": "Медузата",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOQXJsQU5CTU5WeVM2eHpUd3BaRW1JbUljQkRxS2h0WkdqX3dWVEo0ZzdkTFQ1UHRxVDU4Tnl2T2F1eTlwaEtZQi00dG1mTG1pRGptMlBJYUp2SVRfYU1YRjZmQ0JtYjkwekFtdTNkbDZhTVRrZmtXLTRJbHpnOTdiOWludkZQTDN0Y1JVaDNOcF9CbGZf?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPbDA2Q3NxbkpfV3h0V0FCM3QtV0VYXzl2VUpLWjU0eGk3U2hEOGtKaFBCVDRNNmg0dXJTVTZ1UmYtcGk1SVlDb2dxWHFTcjJxajRuUWNxaGxWWTlEMWlTUl9OTEwxcThuWHNvUklLUUJaSmhQN044UnE4VEZ1OUVqQWtGWV9SSklscG91NW5pYmpxSHk2aXBr?oc=5",
       "extraction_method": "rss_summary",
-      "text": "Другата жилищна криза в България: Евтини имоти, скъп живот Медузата"
+      "text": "Коледен бал: Брокерите събраха и дариха 7500 евро на ЦОП Бургас Медузата"
     },
     {
-      "title": "SOFIX отчете над 4% ръст за седмицата до малко под 2290 пункта",
-      "published": "2026-12-04T17:41:00+00:00",
-      "source": "Investor.bg",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQcXdOU3VHZTFnM212aVhrcHhuRlhhd3hhRWNKT0NqRmRoMFltUWNXWkpQZllxOVJyZW5NMzB3bmlubGhPTTBBV1R1YmR4UWVpSk90Qk1lZWY3aEhacUgzZUR0N1BzcTVIc1VYTXFvb0NKQTltRWV2WXVqcW5XbW9MLW9kdE9McEtOYWtwNDVtNmNZT0FJWlNpTjFFa3JBaEM2Z1BtV2wwajFtX0E?oc=5",
+      "title": "Витоша без кола през зимата: автобуси, часове и цени до Алеко и Златните мостове",
+      "published": "2026-12-12T07:13:00+00:00",
+      "source": "Stolica.bg",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPeEZTSTR4YXdZRGhWcEdpS0M0MVFMN1hKOTNzT1dRV0JKallfaGFnVFVldy1HaEEyYmpPZkhKSTFjbVM0N0tWYVlLZ0VpTVg3UFliWTNyZ2labVQycGVaV3luVTZCcWdUcHU3U1MwSzVvdVlrbkUyQVNUOVpQZnlVYm1jUHQxVXZIeXNOZ3VKMDVGbFpSV3gzdjNhakpVU1lqNzk2QW9OMEl1SW4t?oc=5",
       "extraction_method": "rss_summary",
-      "text": "SOFIX отчете над 4% ръст за седмицата до малко под 2290 пункта Investor.bg"
+      "text": "Витоша без кола през зимата: автобуси, часове и цени до Алеко и Златните мостове Stolica.bg"
     },
     {
-      "title": "Георги Шопов предупреждава за неясни правила при ДДС за жилища",
-      "published": "2026-12-04T16:57:05+00:00",
-      "source": "Ruse news",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNeC0ydnVtbk9nbTQwR0VYLTd4dmh6c2NZNk5MclZZOWlOSDh4dERSQUZuLUFkNGpaUzdteGxNS3k0QlpTVTlRSWtxZ0kwVWJ1QVRNdzVqMWlSY2VGRzRkbXVmT3BPc2Zmd295Ry1tZFBzU1Z3Q1dSZF9VZ0FHUVg2WHU0ME5CM0VTblZVN0xzZE1BZENjajRmOVpPNTVWWWM1Tm9LUXUxTTN6ZTVw?oc=5",
+      "title": "БДЖ спира да издава от неделя картата за 50% отстъпка за редовно пътуващите",
+      "published": "2026-12-12T06:12:00+00:00",
+      "source": "Stolica.bg",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOcmk3VG5ncE5QNUt0R2drdlhyZ2xLVXFnQ1ZhbHVqSW9vb0I0RWt6bFJsQWFqSHlnMi1JRDREWC1BaTl1Q3A4aXBJRGtwamg0SHdaQ0lQYjRWTmJQa0tJWS1scVpVSVFaVmRJTnI5RVlIX0VnZXVCMWlMNGJzbl9ISzRCOTU4YWRVNlVJdndHSmpiN2JIblhHREJFSktOSjBUV2tINzhqTUVQeWpZdkRrZEkzWUJiNTJGZHhF?oc=5",
       "extraction_method": "rss_summary",
-      "text": "Георги Шопов предупреждава за неясни правила при ДДС за жилища Ruse news"
+      "text": "БДЖ спира да издава от неделя картата за 50% отстъпка за редовно пътуващите Stolica.bg"
     },
     {
-      "title": "Данък за празни апартаменти въвежда японски град от 2030-та",
-      "published": "2026-12-04T13:11:29+00:00",
+      "title": "От всички имоти, публикувани с видео клип в imot.bg, се",
+      "published": "2026-12-12T06:07:17+00:00",
+      "source": "https://novini247.com/",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQREJScU53Q2tycU13YThzbnZneFhjcVhTT2NDbDJBdlBMemM3ZFJrdHBlOEFoRHM1RWdtVlpqWGZCeW1KSG5TVDc3UGJMT3BUQVJVRFVYdlF0MnlqVFcxeEJ0NGpHZEtRTXJPZjdWTEtidlktOVNIVGpvTlRPU0ptczkzcVVLc29IR3Y2bnRUQVFGQms1TVFLSTQ5STNOdw?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "От всички имоти, публикувани с видео клип в imot.bg, се https://novini247.com/"
+    },
+    {
+      "title": "КЕВР върна на „Софийска вода“ плана и исканите цени на водата в София за 2027–2031 г.",
+      "published": "2026-12-12T06:06:00+00:00",
+      "source": "Stolica.bg",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbklJSER4cUFtZnY5SjI1UnFkbEJQUTZIVHE1QXM3V0NRSDJIUmpFYTFMQXpzWUFjcEE3MzQ0aWxKQWFIdnVzTDNYOE56cXVSOFVsUGpxNFpJZ19Yd2VVR05uZkI4SkFuTkRBa2hub01US01oOVFhV3UwQlB5UUxaRTdaQmJYMzE5cEpvZldrNjI1RDBSRkR2M05jY2YwSmFDY0luYWFmZjFaQkg2OUFxT2otblBtekc4a2c?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "КЕВР върна на „Софийска вода“ плана и исканите цени на водата в София за 2027–2031 г. Stolica.bg"
+    },
+    {
+      "title": "Засилен интерес към луксозни жилища в центъра на Пловдив ᐉ Новини от Fakti.bg - Имоти",
+      "published": "2026-12-12T06:00:19+00:00",
       "source": "Fakti.bg",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOYzFKRXNuMF9SaTBjcTZ5VlhjUGJINjhaYW1ISEhSTFpkWHh1TGI4UlNCVVdEQlRIdWUxS3pYaWlMSlFEZVp4ajI4Y08zSEVDeFdDdEtuWWdxTm1ZX0lJbF9KbUtJQ3oyRmlmNEMwZVRpTXZ0b2ROejItUG9qT1ZJOHdwenZiNlozMGllNEgzMXZUc3Ex?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZXJkZFl3OE9nMzNrTDlkXzcyajVXdHdwTE45LVRTbnlHcl9tVlRwSksyc0UtVVUzR28wM0Z1bG1iWmFMNE9BYVFRTF9ndUQxeXl5S0h1WmNveFg4NThMTkRVdUJsWFl5WnRnc2E2Y0JPeXBvS1RqYmZfUGdzNTVEM0paYWlHSHNqLWxsTHlmOGFXVGM?oc=5",
       "extraction_method": "rss_summary",
-      "text": "Данък за празни апартаменти въвежда японски град от 2030-та Fakti.bg"
-    },
-    {
-      "title": "На фона на високите цени 70 процента от жилищата в Хърватия остават непродадени над година, сочат данни на Хърватската стопанска камара",
-      "published": "2026-12-04T00:36:00+00:00",
-      "source": "Делник БГ",
-      "url": "https://news.google.com/rss/articles/CBMizgJBVV95cUxQZmw0d0FPeGFyNHdQdlFzVWlIdFpydDM0Y1Nrc0JEbUxUa3FYaHZvNTNGSlFvdnBmODZ6dHVoWEc1emstLWI1RkpjTGhicl84QTF1WWNDUGtybG5LZ1JseTdoaXU4YUlvYllvWld6YkxaWXRTSUs0ZXNKc1l6Q0QtMWlXaUJBQkpKWHpCMGlsQ21hb0pHZnRjQzJhSVNLMktEV2R1YUFYTE9ENXMtSDVMMTJNTUlGOXAxM0lzWkdCamRJTnE3ZWNvOW84V2QtdkJWRk1iYmhLaWpiZVcxcHJhLXRnZUNDb2J3UUxMRHJhOUxVdzVKR1lUc2pnc0MxU0wwdXlHOUVhRkZHbjlVNVhmUG9rX3dmeXFVa2F6aWEtM3VlNjVuYTkxa2RTZkdiYzNjeWZ4bS1EN3c3c3R4Q09lbjJfWFIxWENTZG5iTjRn?oc=5",
-      "extraction_method": "rss_summary",
-      "text": "На фона на високите цени 70 процента от жилищата в Хърватия остават непродадени над година, сочат данни на Хърватската стопанска камара Делник БГ"
-    },
-    {
-      "title": "60 секунди с Калоян Георгиев: Варна ми е Бевърли Хилс! Апартаменти по 750 000 евро, гаражи за 68 бона, а наеми удариха 3000 евро!",
-      "published": "2026-12-03T22:55:17+00:00",
-      "source": "Будна Варна",
-      "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPZ2VEeDlrZVB2VEplZEhlV3BibzVvSjhfMVI1enlqRmNEaFVvejdQU0ZGNHNITWg0cnVLZ1Y3UmttRDRyWkhSY3d5N2ZjWGFWVVBCUllUT3paUzNJREJSYTZxNVRveTh3WDBZSnJxb1NLX0d5bVJiaEdHV3dxM1JRRDZKNXdNa2ZSLS1YdUFlNHFsNGRNVjRRelp5cWFSMVlfZzdBMWt1ZEdpYUoyQjdJZ19sT254cW1vd0MxYjE0eUlRYU1weFlZaDBqS0g2a1hmR3VsLUtyd2NyYU02bE1qMGlkc3p2MDdtNE1CNVV5amlhQTNZNDVXbQ?oc=5",
-      "extraction_method": "rss_summary",
-      "text": "60 секунди с Калоян Георгиев: Варна ми е Бевърли Хилс! Апартаменти по 750 000 евро, гаражи за 68 бона, а наеми удариха 3000 евро! Будна Варна"
-    },
-    {
-      "title": "Над 472 млн. евро са вложени в бизнес имоти в България от началото на годината",
-      "published": "2026-12-03T20:51:28+00:00",
-      "source": "Moreto.net - Варна",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0tMFNiN0hTcy1BUkJ3UGp4MFRRUmNBcnRQeEZNYVB3enBZWG1JLXdJNEU4cGluN3ZTVTlUbHBXOGxUaU9HZHhIakxZZmM2c2k0Y3REUEpUOXF3dw?oc=5",
-      "extraction_method": "rss_summary",
-      "text": "Над 472 млн. евро са вложени в бизнес имоти в България от началото на годината Moreto.net - Варна"
-    },
-    {
-      "title": "Методи Байкушев предлага по-нисък данък върху недвижимите имоти в Благоевград",
-      "published": "2026-12-03T19:20:02+00:00",
-      "source": "Делник БГ",
-      "url": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxQUU5DTkxOdlBxVTRUb1JNS2xnOXgwazk0ci00WmxNRFNEcVMzUFJsb3paSkVaLTlTVU9NYWxrLVRyQ3AtZkF5QTJXYkdGQzlsV015eHoxSzA2aHhVRDVlSTNOdEtaeEQyb2EzM1ZQczhDZXZ1cnV3THVIMXVQWDQzeW9mbUtjU2QzQm9hTldKdEFQeW0xNDI1cS1ZWG43c1VyTDM1c2V1VU16MkdUc0YwTnpzaDBRbV96andqcUJzVjFRcmV4RkRmVkFqdkk4RkhqMGFnSnktVFBEdW9qYjJpUVNYMmFtc0htLTZfa1d0QzVhcUpEVFgxRVhnYTZmdlhFdklueW1weVZieXVKT3diY1FRSjZGcWtSVG1HdTFrYjRGRUxfY0tBMnB5b0w5bXRtc0RQVzBaOGFYU2FpWHFDMXgyLUp3UzJ3R2FiSXBXZDhCMkU?oc=5",
-      "extraction_method": "rss_summary",
-      "text": "Методи Байкушев предлага по-нисък данък върху недвижимите имоти в Благоевград Делник БГ"
+      "text": "Засилен интерес към луксозни жилища в центъра на Пловдив ᐉ Новини от Fakti.bg - Имоти Fakti.bg"
     }
   ]
 }
