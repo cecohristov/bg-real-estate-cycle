@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-13T08:49:24.919985+00:00",
+  "fetched_at": "2026-12-20T23:45:15.260433+00:00",
   "mode": "weekly",
   "days_window": 14,
   "total_posts": 0,
@@ -51,9 +51,8 @@
     {
       "source": "HardwareBG",
       "url": "https://hardwarebg.com/forum/external.php?type=RSS2",
-      "method": "rss",
-      "status": "ok",
-      "count": 1
+      "status": "blocked",
+      "error": "HTTP 403"
     }
   ],
   "posts": []

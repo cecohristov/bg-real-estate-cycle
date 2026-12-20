@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-13T08:49:24.919985+00:00",
+  "fetched_at": "2026-12-20T23:45:15.260433+00:00",
   "days_window": 7,
   "article_count": 15,
   "feeds_status": [
@@ -7,14 +7,14 @@
       "name": "Google News BG",
       "url": "https://news.google.com/rss/search?q=(%D0%B8%D0%BC%D0%BE%D1%82%D0%B8+OR+%D0%B6%D0%B8%D0%BB%D0%B8%D1%89%D0%B0+OR+%D0%B8%D0%BF%D0%BE%D1%82%D0%B5%D0%BA%D0%B8)+(%D0%B1%D1%80%D0%BE%D0%BA%D0%B5%D1%80%D0%B8+OR+%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B8+OR+%D1%86%D0%B5%D0%BD%D0%B8)+(%D0%91%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D0%B8%D1%8F+OR+%D0%A1%D0%BE%D1%84%D0%B8%D1%8F+OR+%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2+OR+%D0%92%D0%B0%D1%80%D0%BD%D0%B0+OR+%D0%91%D1%83%D1%80%D0%B3%D0%B0%D1%81+OR+%D0%91%D0%9D%D0%91+OR+%D0%9D%D0%A1%D0%98)+when:7d&hl=bg&gl=BG&ceid=BG:bg",
       "status": "ok",
-      "raw_count": 65,
-      "matched_count": 64
+      "raw_count": 59,
+      "matched_count": 55
     },
     {
       "name": "Investor.bg",
       "url": "https://www.investor.bg/rss/",
       "status": "error",
-      "error": "404 Client Error: Not Found for url: https://www.investor.bg/rss"
+      "error": "HTTPSConnectionPool(host='www.investor.bg', port=443): Read timed out. (read timeout=15)"
     },
     {
       "name": "Pariteni.bg",
@@ -32,124 +32,124 @@
   ],
   "articles": [
     {
-      "title": "Над 200 свободни двустайни апартамента в два софийски квартала: Как се променя пазарът на наеми",
-      "published": "2026-12-13T07:16:02+00:00",
-      "source": "Дарик Бизнес Ревю",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWVRNZjJpUmFMNmhwYmx4c0pIWG5lMWdTX3l3OEZEZjQ3b0s2cTJ4TlpZQzkyN28zNEhDRDZodFZyeGZtcHRZMXNFUkFIR3Faa0tQaUUzVW1JY0FPVGgzOW0wM0VSQWFNemo1YXhIZEpmY2hqQXNZa1RuUGlRbmc5MWRONnJNWWE0TUpsT3JJN1VRTHMxLThTcGR0ak1kRC0tVG15b0FsWnN0ZXBROE03WEFPZVllRHdseFRmYQ?oc=5",
+      "title": "Голяма промяна за продавачите на имоти в България от 1 януари 2027 година",
+      "published": "2026-12-20T20:12:22+00:00",
+      "source": "ФОКУС",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZDBkSldZVS1zMzJ5UmcxNUwySkt2X0tOdlhwNHgwYTlycHVMVzBpalVTQnZFU0pEc1FRakNlUmtnTm5Ma21pWkJJOUp6LVZESW5JRks2UFNtaWdYa1FIdm1OUkp3azZURm9QQm1XTkx5M3ZBMldrc3hySXNkN0RmOU9zRUlYczVXem9yc2dmWUpRMVNOUVNZRW1iLVViYXdQeFBOTkFjb3FNM05mSUxTSEF2ZXN3am80TjI0QlB5LWlMa0VORndBcw?oc=5",
       "extraction_method": "rss_summary",
-      "text": "Над 200 свободни двустайни апартамента в два софийски квартала: Как се променя пазарът на наеми Дарик Бизнес Ревю"
+      "text": "Голяма промяна за продавачите на имоти в България от 1 януари 2027 година ФОКУС"
     },
     {
-      "title": "Живот в под 20 квадратни метра: Бум на микрожилищата в държава с над 100 000 българи",
-      "published": "2026-12-13T07:00:00+00:00",
-      "source": "Money.bg",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPOFFWbm5lZUtvVDE3cU1JSGk2ZTlvbTAxT1pHdDJvZkRTRFlESDA5RVJfdEs3Y0hQaE5rVlphLUdaalR3WFk2Rl9fUi1oUkVuUnNIUS1zRG9FeU5EMnlGTWswdnQ2ZHlvU0VITHJLbW1nUmNxZVA4Q041MmUzUG80YkhfcVR0N2ttT3pMcHJQZ19icVFVd0RBMXlMRXNlbERRNDQ5b3lKVnZlMGY2WHhaZjNVR0VURU96X21V?oc=5",
+      "title": "Спекулантите се готвят да разпродават жилища, но купувачите може да останат разочаровани",
+      "published": "2026-12-20T15:03:59+00:00",
+      "source": "Plovdiv24.bg",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNbDJ1bDBqYi1DVmN1dVVWc2FRVEJHSlBpZGNzU0pIMmRla19qUm1sSVN5d2NKd0R3Q2t6UDN2WjZ4cTVxZ1pZZVFGenowa004bEJ3Z1U5VXNKZlpNendOdFF2dDdSQVB3cTJLU19GUnRkYld3LVUwTGlEOHpjMy01eVVvU2JIdndfaGhJa3gwUmVkYnppcEZaSExmNzYxLWtxX1RFMXBlTHlBWnB1QVRtaTNYaUR5RV9ZZXlkSy1uZmdVc0F5R1FRUnBBSm1URXZ1OHJfbTllMHJMTDg?oc=5",
       "extraction_method": "rss_summary",
-      "text": "Живот в под 20 квадратни метра: Бум на микрожилищата в държава с над 100 000 българи Money.bg"
+      "text": "Спекулантите се готвят да разпродават жилища, но купувачите може да останат разочаровани Plovdiv24.bg"
     },
     {
-      "title": "Лесопарк в Банкя и „Камбаните“ в Младост са сред шестте плана за имоти пред СОС на 17 декември",
-      "published": "2026-12-13T01:41:00+00:00",
-      "source": "Stolica.bg",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQU1pfXzdZWVh2VllTcktnbHFVNVJOY2VxUTE0S1ZGZUY4UU1oUTVOSUxVSko5Q01KQXNTR2J0bXplWWVtU1MwQjZRcmVnbWVNdnZ5bFMtOTBSY0NCT2NTVlFkWkRtNUs0Q1ltNy11ckhNVjlWTFE0U2lIQ0VnVmt3aHk3ZDJNYWlUTGFmZ3BtVlVhMEx0Q0twOTJZaW1GU3U1SlJkU1ZvU0NYM1ZLYzlzMklVbDVIeXdFd1ZxUXNVNkZ5M0x4NlFYNXZwVmJRcUZQUkd6SA?oc=5",
+      "title": "Липсват правила за прилагане на новия закон при продажба на имоти",
+      "published": "2026-12-20T12:13:00+00:00",
+      "source": "DUNAVMOST.com",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOSWFXcU55SE5KbnB1SUxiXzFjMm5vOENjbHBZY2twOGdRTXoxN3RHcDZzamtsV1lsZGlBalpFdEYwZ0lTZ0dubzBPLVdhLUw5U1dEd3pYNm5UVWk5MUhMMGRkaTBLSFdxcm9fZTNtNnRyOUFlRWM1Y3hqQW1wVzZJYmlhb25WTDJyYjNqdGtNME1RQkkxZ0haai15VWRLWTduclE?oc=5",
       "extraction_method": "rss_summary",
-      "text": "Лесопарк в Банкя и „Камбаните“ в Младост са сред шестте плана за имоти пред СОС на 17 декември Stolica.bg"
+      "text": "Липсват правила за прилагане на новия закон при продажба на имоти DUNAVMOST.com"
     },
     {
-      "title": "Финансист разкри истината за БНБ и имотния пазар",
-      "published": "2026-12-12T21:05:52+00:00",
+      "title": "Нови правила за продажба на имоти от 2027 г.: Кога ще се дължи ДДС?",
+      "published": "2026-12-20T12:04:00+00:00",
+      "source": "NewsPoint.bg",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOSWdtdk14RXFtWmtfV1A2Z2RZdVdsVTFWREpmUGxZRWs2ZVVMRE83WlUtVG5yTjBnbkZIMkk5TlVVQ0FOVy1Md1NFUnlUX1hXTUExRlRKMHFRcFp0WDhwYkdBWjF6X29RVThubkZMYmdnTW9EUU9RWkpsQi1wcXR3ejRBeExXU1ZsVGRmUEFwUVBVMDJq?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Нови правила за продажба на имоти от 2027 г.: Кога ще се дължи ДДС? NewsPoint.bg"
+    },
+    {
+      "title": "Чехия предлага забрана украинци да купуват жилища. Какво би означавал подобен ход за имотния пазар в Бургас?",
+      "published": "2026-12-20T10:00:00+00:00",
+      "source": "Флагман.Бг",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE15RUxGbzFCSzdMV3ZreUN3OWtlS056MkpWWHp6Y3dvZWVtZ216YXdON2dKYzF1YzJWWERxdTBsdnZmeGRYTkZYWXdHWmROQdIBXEFVX3lxTE9BWkxwTVJtSFdfRWMzbElmcGpnWmNmdEJKdGNVbUQ1TnZEUnF5ZEszLUFyMjREUml6SVpyR2p1cms2Mks3cVBYWjNfWlFkbG4ySTdqQUY1MU5PdFNt?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Чехия предлага забрана украинци да купуват жилища. Какво би означавал подобен ход за имотния пазар в Бургас? Флагман.Бг"
+    },
+    {
+      "title": "Общините разчитат все повече на данъците от имотни сделки",
+      "published": "2026-12-20T09:31:57+00:00",
+      "source": "EraNova.bg",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOTG5pUUR1QVpjdGNFWnFSRDZHMkRRTkNDQjkwcG94MVpPTU9EX1YzZTdETnpRVktkMkdkYmM5VWlrbGRHdHlqd0dvN25lTTNwMlh5UXBlY0gwd3lTRjVReFFuOVAyckVQb184QjhSeEx6NG9TUUFKLU5vcmhWblJfS21hYmw3cGRmSGFTempBeFdJNE1ZX3c?oc=5",
+      "extraction_method": "rss_summary",
+      "text": "Общините разчитат все повече на данъците от имотни сделки EraNova.bg"
+    },
+    {
+      "title": "Ще плащаме ли 20% ДДС при продажба на апартамент? Людмила Петкова с важни разяснения",
+      "published": "2026-12-20T09:31:06+00:00",
       "source": "Стандарт нюз",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQckp3U0o5bU1Hd2RxUTRwbzNsc3pRRDhnLUNqWGJDOXpTYjlPYUdJVm9mR0lkanpaTVhkQ2MxcnpIa0dSbWhTM085UGVZanhObUo0b2diNkpBSlBtMnNySDltVzZqOXpHVTJhWGNBZGZGY2dLZzdNYUhZNEtWc2J2c0Z3TDRDRlFVdGZrdzRIYk1fSkUyTElQVElOaEhEdw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPeEgwTmhqU1dDZDRubTBDODRpYy1abmF0OTl5c2hTU183RlgzNzAxT0tPMk8wa3B6MUtCTGNjNXhGcjlYZjhBODVZZk5IY2gxR3ZPNmdScTQtZVlqWEVZYXF1bF9tMGVsY2EwSWp0eTRvY0p5ajBXZHU5enJOSFRrT2RMSGp4TWNCemx0M2pYZ2hScVBsQzN2RmRsRXhfNTlCVmg2anExYV8xZDdvUXpuMFNmZDV6TkY2MEVYcEdFOGVtczEwMzFzd0V2SlVzMjNPVXlaWU5teE9rQy04SzJSb0FOUm5sZw?oc=5",
       "extraction_method": "rss_summary",
-      "text": "Финансист разкри истината за БНБ и имотния пазар Стандарт нюз"
+      "text": "Ще плащаме ли 20% ДДС при продажба на апартамент? Людмила Петкова с важни разяснения Стандарт нюз"
     },
     {
-      "title": "Тайното бижу край София: къщи с дворове, древни могили и парцели от 30 евро за квадрат",
-      "published": "2026-12-12T17:35:00+00:00",
-      "source": "Blitz.bg",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOYTVFcFF4UTRjRGdXUHNVcVNyaG5xV2RLcEd5bFN3aTRTaFFDa1RSNXNfYkhpa3dXRVh5WTZLTW5JSUJ2MEplTTktYUprMFhIQS1kWjZDZndyMzRucnloTzZ5QlI2dkd1UmpHZnFqMUd1MkRSbll0NXhlbTg4dHl5enB2MnJqNnBCTld4aTdubDRTc2U0UlBwdGdYaTZDNkFqRG9jY2ZxczZRTjhvbEJnMHNQRGxmTWVnZkdpNGtUQkc4TFY0TDlaRU51Nk0?oc=5",
+      "title": "След купона на НАП в Пловдив: DIOR за Коледа, а забравихте ли за апартаментите „на две цени\"?",
+      "published": "2026-12-19T21:46:00+00:00",
+      "source": "TrafficNews",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNVHlVQ1daRkhIaHNGekY5Z256aXNvbFdLdXV6NmdxV1ctZmh0dkxvWDRNTTVROVdiSGJFTVVfbU1RU3BHT2RidmJFNkdYRHpHUW01TGRLTGZxY09LakhEOUZkTmdBSkJyU05WamJYSy1pQTFhc1Zkc1hqTzZ3Tkd6eEp2WHE3ajlGVUFXRUdhQWdXZ0VF?oc=5",
       "extraction_method": "rss_summary",
-      "text": "Тайното бижу край София: къщи с дворове, древни могили и парцели от 30 евро за квадрат Blitz.bg"
+      "text": "След купона на НАП в Пловдив: DIOR за Коледа, а забравихте ли за апартаментите „на две цени\"? TrafficNews"
     },
     {
-      "title": "КЗП провери всички магазини и заведения на летище София заради сигнали за високи цени",
-      "published": "2026-12-12T15:07:00+00:00",
-      "source": "Stolica.bg",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQbl83RkNhWWN4ZU5takdvRHEzZHdjYjNITUlWV0c3X0ZhMzR3UHl5SU5qYnZYallqVEdwZVdJVWhzNWY0Y0pQTnN4NG1Iemgzb1VobGVHTWF5NUJuLXltY1JmeU1OeFVRZXJMMWlONmNlaXZHZHU1MEEyUXlZYnlJUDFyOTA1X0E2UUtXSU5ueWpaQktORmZHSFphdE0wMzBvaU85V25xU0dIdUZ3NFVLUUtwZWszekpMYWpkazVBeWVZSzViZklFSW8zREE?oc=5",
+      "title": "Спад на продажбите на имоти в големите градове през първото тримесечие на 2026 г., отчита Агенцията по вписванията",
+      "published": "2026-12-19T19:19:00+00:00",
+      "source": "БТА",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYWJ4R1RHb3Y3UV82TjZDRWtnb1FQUXA2bzlydnQ4Nnh4QU1pU0NjbGI3NXVrSEZwN2pQc3d4Rnp3TzM0Wm1NQlhZRW0wYmRCSVBrMW96SC11S2o4dktGcEdRRXR6Vzh5RFVWY2VsY3dRUXR5bGhzemVncmVIOElwYVItSUgyY0hfcmdHOXk5U2g0clpyUlRpRkpMblM4dEdrb2V4UUhNcUpQaGNDRWVv?oc=5",
       "extraction_method": "rss_summary",
-      "text": "КЗП провери всички магазини и заведения на летище София заради сигнали за високи цени Stolica.bg"
+      "text": "Спад на продажбите на имоти в големите градове през първото тримесечие на 2026 г., отчита Агенцията по вписванията БТА"
     },
     {
-      "title": "Купувате имот през 2027 г.? Седем грешки, които ще ви струват хиляди евро",
-      "published": "2026-12-12T13:00:00+00:00",
+      "title": "Когато имотният балон се спука: Бургаските строители в битка за оцеляване през 2010 г.",
+      "published": "2026-12-19T17:00:00+00:00",
       "source": "Флагман.Бг",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBnOTNza3o0T0xXNGVuRHhETThkWlpaQ2FKbDNCVnltUl9JUklyaUcxWThfcUppUG1YYUI1QkFkNWZsaHU0aktiMEtwOTQ2Z9IBXEFVX3lxTE9tX3g2N0N4VVVfOFBUTFpNRTlmU3ZuYmlJY0dUYWxUU2NMdW5Od2xXb0lVM0c3QkF0UjZ3TG1CaV9wa2xvTXBWQlluelo4OTk0NTBteFVRNVhtTXhs?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBBRHBnSXpMNVI1TWtJUHk5VHgzWGxEVG92cWhWbUtaVUgycVk4aXRBeVN6Vm1SRjVhYTUtWnlGNEU0Rm5kSFh4SWhZM3V0UdIBXEFVX3lxTE5kbXhJNGZsS3hXT0ttZ3VDdUVCcVlwWmUwS09PdUFJVUxnMUVmc1FCeEZCdmlaOWlVak9aNUc1VEdxLVRSdWY4VzlPU2pWekRuaXlDbGtPaF8xN3ph?oc=5",
       "extraction_method": "rss_summary",
-      "text": "Купувате имот през 2027 г.? Седем грешки, които ще ви струват хиляди евро Флагман.Бг"
+      "text": "Когато имотният балон се спука: Бургаските строители в битка за оцеляване през 2010 г. Флагман.Бг"
     },
     {
-      "title": "С усмивка, благотворителност и поглед към бъдещето: Коледен бал събра имотния бранш в Бургас",
-      "published": "2026-12-12T11:33:12+00:00",
-      "source": "Черноморски фар",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNQkF6OFZ3Z1U2WTgySk1OQnpVUC12MHdWallha0xnM2RNMW52S19hU3VLNEUxLWtNVm9rMTFfN0kzUkVKRnhOMzBzbkNOLWRRQS1HUlJMd0ZpajJXNmFxOF94WUR2dno1YmtKQk10YU5ieXViZG1zMWRNOXRLcEtuQzhRMXRRVDJnRkVHWFNTOWt2cy1Uem83UDY0S1VJUmtfZTNlUmc5eERDVVZFNEFNVmx4SGZLejNyTUgydWdXSkdvXzVjS2RkNjhOcXZZRnBPYktKVUNR?oc=5",
+      "title": "Жилищата поскъпват с 15,5%, а сделките с имоти намаляват: Как се променя пазарът в България",
+      "published": "2026-12-19T05:07:00+00:00",
+      "source": "СайтЪТ",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdmlWM1R3SWYtWU1XbzE4MG4yQU4zR1h5UWw1RjZHMXpJYlhURmNTdXJjZDJPYU5SdXZxc0JKNjUzNVgwbGhQY2pWWWxQT0UtX0NnZDdJRUNVWUhnWUZ2LTF4NTN0cGg3Z3BXaDNHeGllUUJOVGp0MjFtWVJNMEE1V3NsbWpOWFc3aHRKOG1CdnNLd9IBkgFBVV95cUxNdmlWM1R3SWYtWU1XbzE4MG4yQU4zR1h5UWw1RjZHMXpJYlhURmNTdXJjZDJPYU5SdXZxc0JKNjUzNVgwbGhQY2pWWWxQT0UtX0NnZDdJRUNVWUhnWUZ2LTF4NTN0cGg3Z3BXaDNHeGllUUJOVGp0MjFtWVJNMEE1V3NsbWpOWFc3aHRKOG1CdnNLdw?oc=5",
       "extraction_method": "rss_summary",
-      "text": "С усмивка, благотворителност и поглед към бъдещето: Коледен бал събра имотния бранш в Бургас Черноморски фар"
+      "text": "Жилищата поскъпват с 15,5%, а сделките с имоти намаляват: Как се променя пазарът в България СайтЪТ"
     },
     {
-      "title": "Бургаските брокери превърнаха коледния си бал в кауза за 7500 евро",
-      "published": "2026-12-12T10:41:11+00:00",
-      "source": "Флагман.Бг",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5UYVZsRGZXenNRQUt6X3pLX2hNa19MTU9UMEthdjM1a0dRWnppVlhfcWJSbUpKZHgyeUNSVktwRmx1dVpSc2pIVzNzOVZzZ9IBXEFVX3lxTFBDOTVWVVZub1EzMWdreE5EU1NXcGtnNGVTV1p3T0FtQVBsdjNXazZnTkw0RzRQay1na3A5TnpJVFlTb3VwREV5RzhfaDFpYUhLZ19qeUhkRDU5Tjl5?oc=5",
+      "title": "София губи над 17% от новите строителни проекти, Варна и Благоевград бележат ръст",
+      "published": "2026-12-19T03:31:23+00:00",
+      "source": "https://abcnews.bg/",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNelcyMW1EdGJCZkk5b0dYRWRCWXl3bGZ2S3FZckxhWjZWVmNvd0w1VG1EWWt0R29iUXE3c01xUk8wR1ZYM21xUWczbEN5ZnhSWWxfTUtGT29tSjlKNWtuSzY1dkZOOExGbWtJOHZyMlBOUUozbWFKZXdIbVA4Q0dKZ01xMWI1RGp5U1RNTjR2eTBGRXdsSVlrUWpualNxOERHWTdVbjZsV09TM2EwbE45U2NiSFFzd1U3RDVQRE9RM1I?oc=5",
       "extraction_method": "rss_summary",
-      "text": "Бургаските брокери превърнаха коледния си бал в кауза за 7500 евро Флагман.Бг"
+      "text": "София губи над 17% от новите строителни проекти, Варна и Благоевград бележат ръст https://abcnews.bg/"
     },
     {
-      "title": "Коледен бал: Брокерите събраха и дариха 7500 евро на ЦОП Бургас",
-      "published": "2026-12-12T09:58:41+00:00",
-      "source": "Медузата",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPbDA2Q3NxbkpfV3h0V0FCM3QtV0VYXzl2VUpLWjU0eGk3U2hEOGtKaFBCVDRNNmg0dXJTVTZ1UmYtcGk1SVlDb2dxWHFTcjJxajRuUWNxaGxWWTlEMWlTUl9OTEwxcThuWHNvUklLUUJaSmhQN044UnE4VEZ1OUVqQWtGWV9SSklscG91NW5pYmpxSHk2aXBr?oc=5",
+      "title": "Симион Патеев: 2026 г. бе година на изчакване на имотния пазар, но купувачите се върнаха",
+      "published": "2026-12-18T19:43:59+00:00",
+      "source": "Дарик Бизнес Ревю",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNQmRpUU9PUl9sclI5dE9EalJoNGVOWVVsRGxBWWRTM0EySGNGcnZ6aktQMEtMRlA0SjZoZjFGNEx6YmtNaWJaYU41dTk1ME9OaHpWV3hNdXRTdjNPbFpvQVhiYWhibXRPeXZnYl9zd0dmLVNLZDBfSTFocHpQZDNWaTBESXRXSW9pbDBZaEZlOVdJVHYxWXFBelRLQ295UTdmbjQ3TTlBWkVScjhqdmRWeFBzSQ?oc=5",
       "extraction_method": "rss_summary",
-      "text": "Коледен бал: Брокерите събраха и дариха 7500 евро на ЦОП Бургас Медузата"
+      "text": "Симион Патеев: 2026 г. бе година на изчакване на имотния пазар, но купувачите се върнаха Дарик Бизнес Ревю"
     },
     {
-      "title": "Витоша без кола през зимата: автобуси, часове и цени до Алеко и Златните мостове",
-      "published": "2026-12-12T07:13:00+00:00",
-      "source": "Stolica.bg",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPeEZTSTR4YXdZRGhWcEdpS0M0MVFMN1hKOTNzT1dRV0JKallfaGFnVFVldy1HaEEyYmpPZkhKSTFjbVM0N0tWYVlLZ0VpTVg3UFliWTNyZ2labVQycGVaV3luVTZCcWdUcHU3U1MwSzVvdVlrbkUyQVNUOVpQZnlVYm1jUHQxVXZIeXNOZ3VKMDVGbFpSV3gzdjNhakpVU1lqNzk2QW9OMEl1SW4t?oc=5",
+      "title": "Момчил Мавров е притежател на 26 недвижими имота и над 140 ниви, лозя и овощни градини",
+      "published": "2026-12-18T17:22:38+00:00",
+      "source": "Novini.bg",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBkd2lRQ1M4SUNFSEQ0VTQ3bFUxSkhucGR3U3BHLXZVbXNwZ1dWcFN6MUVZcWtnUHBlT3ExWnU5ZExBSTZWYWpUSm5nbjNBbEJXWXhHUUZ1aUE?oc=5",
       "extraction_method": "rss_summary",
-      "text": "Витоша без кола през зимата: автобуси, часове и цени до Алеко и Златните мостове Stolica.bg"
+      "text": "Момчил Мавров е притежател на 26 недвижими имота и над 140 ниви, лозя и овощни градини Novini.bg"
     },
     {
-      "title": "БДЖ спира да издава от неделя картата за 50% отстъпка за редовно пътуващите",
-      "published": "2026-12-12T06:12:00+00:00",
-      "source": "Stolica.bg",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOcmk3VG5ncE5QNUt0R2drdlhyZ2xLVXFnQ1ZhbHVqSW9vb0I0RWt6bFJsQWFqSHlnMi1JRDREWC1BaTl1Q3A4aXBJRGtwamg0SHdaQ0lQYjRWTmJQa0tJWS1scVpVSVFaVmRJTnI5RVlIX0VnZXVCMWlMNGJzbl9ISzRCOTU4YWRVNlVJdndHSmpiN2JIblhHREJFSktOSjBUV2tINzhqTUVQeWpZdkRrZEkzWUJiNTJGZHhF?oc=5",
+      "title": "Първи обяснения пред съда на задържаните за онкоаферата в Пловдив",
+      "published": "2026-12-18T15:59:00+00:00",
+      "source": "Clinica.bg",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRTZMUmJHQ2ZwVVZfTGI2TDNLaVVSQjUzMmhpN1B4b2Q1TV9VTk5KOTR2Zk96SmwySmtxNkFUaDRPSG8zbUhhMDFJeTVKeU9ROFVtQjhnR3hXRXpsWkZBZFU3TmJiX19MQkpZZ1ZHNm10MnJmVzROeDNDZHMycTJTb1k2dDRabHAtcFRMQkRzN1pVZTRY?oc=5",
       "extraction_method": "rss_summary",
-      "text": "БДЖ спира да издава от неделя картата за 50% отстъпка за редовно пътуващите Stolica.bg"
-    },
-    {
-      "title": "От всички имоти, публикувани с видео клип в imot.bg, се",
-      "published": "2026-12-12T06:07:17+00:00",
-      "source": "https://novini247.com/",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQREJScU53Q2tycU13YThzbnZneFhjcVhTT2NDbDJBdlBMemM3ZFJrdHBlOEFoRHM1RWdtVlpqWGZCeW1KSG5TVDc3UGJMT3BUQVJVRFVYdlF0MnlqVFcxeEJ0NGpHZEtRTXJPZjdWTEtidlktOVNIVGpvTlRPU0ptczkzcVVLc29IR3Y2bnRUQVFGQms1TVFLSTQ5STNOdw?oc=5",
-      "extraction_method": "rss_summary",
-      "text": "От всички имоти, публикувани с видео клип в imot.bg, се https://novini247.com/"
-    },
-    {
-      "title": "КЕВР върна на „Софийска вода“ плана и исканите цени на водата в София за 2027–2031 г.",
-      "published": "2026-12-12T06:06:00+00:00",
-      "source": "Stolica.bg",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbklJSER4cUFtZnY5SjI1UnFkbEJQUTZIVHE1QXM3V0NRSDJIUmpFYTFMQXpzWUFjcEE3MzQ0aWxKQWFIdnVzTDNYOE56cXVSOFVsUGpxNFpJZ19Yd2VVR05uZkI4SkFuTkRBa2hub01US01oOVFhV3UwQlB5UUxaRTdaQmJYMzE5cEpvZldrNjI1RDBSRkR2M05jY2YwSmFDY0luYWFmZjFaQkg2OUFxT2otblBtekc4a2c?oc=5",
-      "extraction_method": "rss_summary",
-      "text": "КЕВР върна на „Софийска вода“ плана и исканите цени на водата в София за 2027–2031 г. Stolica.bg"
-    },
-    {
-      "title": "Засилен интерес към луксозни жилища в центъра на Пловдив ᐉ Новини от Fakti.bg - Имоти",
-      "published": "2026-12-12T06:00:19+00:00",
-      "source": "Fakti.bg",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZXJkZFl3OE9nMzNrTDlkXzcyajVXdHdwTE45LVRTbnlHcl9tVlRwSksyc0UtVVUzR28wM0Z1bG1iWmFMNE9BYVFRTF9ndUQxeXl5S0h1WmNveFg4NThMTkRVdUJsWFl5WnRnc2E2Y0JPeXBvS1RqYmZfUGdzNTVEM0paYWlHSHNqLWxsTHlmOGFXVGM?oc=5",
-      "extraction_method": "rss_summary",
-      "text": "Засилен интерес към луксозни жилища в центъра на Пловдив ᐉ Новини от Fakti.bg - Имоти Fakti.bg"
+      "text": "Първи обяснения пред съда на задържаните за онкоаферата в Пловдив Clinica.bg"
     }
   ]
 }
