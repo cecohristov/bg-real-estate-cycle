@@ -1,42 +1,42 @@
 {
   "source": "imot.bg/imoti-s-padashti-ceni",
-  "updated_at": "2026-12-22T04:17:06.143383+02:00",
+  "updated_at": "2026-12-23T02:37:28.176389+02:00",
   "latest_samples": [
     {
-      "title": "2-СТАЕН, област Благоевград, гр. Ба...",
-      "old_price": "65000 €",
-      "new_price": "64000 €",
-      "drop_pct": -1.53
+      "title": "АТЕЛИЕ, ТАВАН, град София, Център",
+      "old_price": "39990 €",
+      "new_price": "37500 €",
+      "drop_pct": -6.22
     },
     {
-      "title": "БИЗНЕС ИМОТ, област Бургас, гр. Све...",
-      "old_price": "270000 €",
-      "new_price": "250000 €",
-      "drop_pct": -7.4
+      "title": "3-СТАЕН, град София, Център",
+      "old_price": "259000 €",
+      "new_price": "256400 €",
+      "drop_pct": -1.0
     },
     {
-      "title": "ЗЕМЕДЕЛСКА ЗЕМЯ, област Ловеч, с. Т...",
-      "old_price": "28000 €",
-      "new_price": "24000 €",
-      "drop_pct": -14.28
+      "title": "2-СТАЕН, град София, Център",
+      "old_price": "185400 €",
+      "new_price": "183400 €",
+      "drop_pct": -1.07
     },
     {
-      "title": "ПАРЦЕЛ, област Бургас, с. Лозенец",
-      "old_price": "169000 €",
-      "new_price": "154000 €",
-      "drop_pct": -8.87
+      "title": "КЪЩА, област Кюстендил, с. Овчарци",
+      "old_price": "680000 €",
+      "new_price": "590000 €",
+      "drop_pct": -13.23
     },
     {
-      "title": "КЪЩА, област Шумен, с. Памукчии",
-      "old_price": "58999 €",
-      "new_price": "54999 €",
-      "drop_pct": -6.77
+      "title": "2-СТАЕН, град София, Изток",
+      "old_price": "258000 €",
+      "new_price": "252000 €",
+      "drop_pct": -2.32
     },
     {
-      "title": "ПАРЦЕЛ, област Перник, с. Друган",
-      "old_price": "60000 €",
-      "new_price": "50000 €",
-      "drop_pct": -16.66
+      "title": "4-СТАЕН, град Варна, Погреби",
+      "old_price": "305999 €",
+      "new_price": "248500 €",
+      "drop_pct": -18.79
     }
   ],
   "history": [
@@ -559,6 +559,35 @@
       "burgas": {
         "count": 6,
         "avg_drop_pct": -4.64,
+        "max_drop_pct": -14.48
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "fetched_at": "2026-12-23T02:37:28.176389+02:00",
+      "bg": {
+        "count": 2,
+        "avg_drop_pct": -7.74,
+        "max_drop_pct": -25.0
+      },
+      "sofia": {
+        "count": 2,
+        "avg_drop_pct": -6.48,
+        "max_drop_pct": -49.96
+      },
+      "plovdiv": {
+        "count": 20,
+        "avg_drop_pct": -6.53,
+        "max_drop_pct": -21.0
+      },
+      "varna": {
+        "count": 35,
+        "avg_drop_pct": -7.87,
+        "max_drop_pct": -18.79
+      },
+      "burgas": {
+        "count": 3,
+        "avg_drop_pct": -4.79,
         "max_drop_pct": -14.48
       }
     }
