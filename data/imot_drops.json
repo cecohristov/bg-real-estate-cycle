@@ -1,42 +1,42 @@
 {
   "source": "imot.bg/imoti-s-padashti-ceni",
-  "updated_at": "2026-12-24T02:37:32.252010+02:00",
+  "updated_at": "2026-12-25T02:31:36.367759+02:00",
   "latest_samples": [
     {
-      "title": "АТЕЛИЕ, ТАВАН, град София, Център",
-      "old_price": "89000 €",
-      "new_price": "65500 €",
-      "drop_pct": -26.4
-    },
-    {
-      "title": "КЪЩА, град София, м-т Мала кория",
-      "old_price": "798570 €",
-      "new_price": "750900 €",
-      "drop_pct": -5.96
+      "title": "КЪЩА, област Велико Търново, с. Джу...",
+      "old_price": "35000 €",
+      "new_price": "33000 €",
+      "drop_pct": -5.71
     },
     {
       "title": "ЗЕМЕДЕЛСКА ЗЕМЯ, област Велико Търн...",
-      "old_price": "3045 €",
-      "new_price": "2835 €",
+      "old_price": "2900 €",
+      "new_price": "2700 €",
       "drop_pct": -6.89
     },
     {
-      "title": "ЗЕМЕДЕЛСКА ЗЕМЯ, област Велико Търн...",
-      "old_price": "2970 €",
-      "new_price": "2860 €",
-      "drop_pct": -3.7
+      "title": "ГАРАЖ, ПАРКОМЯСТО, град Пловдив, Це...",
+      "old_price": "33000 €",
+      "new_price": "32000 €",
+      "drop_pct": -3.03
     },
     {
-      "title": "МАГАЗИН, град София, Малинова долин...",
-      "old_price": "169000 €",
-      "new_price": "159000 €",
-      "drop_pct": -5.91
+      "title": "2-СТАЕН, град Добрич, Дружба 2",
+      "old_price": "50000 €",
+      "new_price": "46000 €",
+      "drop_pct": -8.0
     },
     {
-      "title": "3-СТАЕН, град София, Толстой",
-      "old_price": "180990 €",
-      "new_price": "179990 €",
-      "drop_pct": -0.55
+      "title": "2-СТАЕН, град Бургас, Възраждане",
+      "old_price": "160000 €",
+      "new_price": "155000 €",
+      "drop_pct": -3.12
+    },
+    {
+      "title": "2-СТАЕН, град Пловдив, Кючук Париж",
+      "old_price": "124999 €",
+      "new_price": "121999 €",
+      "drop_pct": -2.4
     }
   ],
   "history": [
@@ -593,31 +593,31 @@
     },
     {
       "date": "2026-12-24",
-      "fetched_at": "2026-12-24T02:37:32.252010+02:00",
+      "fetched_at": "2026-12-25T02:31:36.367759+02:00",
       "bg": {
-        "count": 5,
-        "avg_drop_pct": -7.1,
-        "max_drop_pct": -49.33
+        "count": 35,
+        "avg_drop_pct": -7.0,
+        "max_drop_pct": -26.4
       },
       "sofia": {
-        "count": 3,
-        "avg_drop_pct": -5.69,
+        "count": 5,
+        "avg_drop_pct": -6.05,
         "max_drop_pct": -26.4
       },
       "plovdiv": {
-        "count": 10,
-        "avg_drop_pct": -5.43,
+        "count": 2,
+        "avg_drop_pct": -5.38,
         "max_drop_pct": -21.0
       },
       "varna": {
-        "count": 16,
+        "count": 1,
         "avg_drop_pct": -7.9,
         "max_drop_pct": -18.79
       },
       "burgas": {
-        "count": 3,
-        "avg_drop_pct": -4.59,
-        "max_drop_pct": -14.48
+        "count": 1,
+        "avg_drop_pct": -4.07,
+        "max_drop_pct": -13.79
       }
     }
   ]
