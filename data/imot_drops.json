@@ -1,42 +1,42 @@
 {
   "source": "imot.bg/imoti-s-padashti-ceni",
-  "updated_at": "2026-12-27T01:52:39.520601+02:00",
+  "updated_at": "2026-12-28T02:07:00.811036+02:00",
   "latest_samples": [
     {
-      "title": "БИЗНЕС ИМОТ, град София, Симеоново",
-      "old_price": "980000 €",
-      "new_price": "970000 €",
-      "drop_pct": -1.02
+      "title": "КЪЩА, област Плевен, гр. Долна Митр...",
+      "old_price": "143000 €",
+      "new_price": "125000 €",
+      "drop_pct": -12.58
     },
     {
-      "title": "БИЗНЕС ИМОТ, област Кърджали, с. До...",
-      "old_price": "55000 €",
-      "new_price": "45000 €",
-      "drop_pct": -18.18
+      "title": "ОФИС, град София, Витоша",
+      "old_price": "348000 €",
+      "new_price": "313200 €",
+      "drop_pct": -10.0
     },
     {
-      "title": "ПАРЦЕЛ, град Варна, Изгрев",
-      "old_price": "87000 €",
-      "new_price": "85000 €",
-      "drop_pct": -2.29
+      "title": "ПАРЦЕЛ, град Варна, м-т Орехчето",
+      "old_price": "51799 €",
+      "new_price": "41800 €",
+      "drop_pct": -19.3
     },
     {
-      "title": "ПАРЦЕЛ, град Варна, м-т Манастирски...",
-      "old_price": "165000 €",
-      "new_price": "163000 €",
-      "drop_pct": -1.21
+      "title": "4-СТАЕН, област Силистра, гр. Дулов...",
+      "old_price": "87999 €",
+      "new_price": "79999 €",
+      "drop_pct": -9.09
     },
     {
-      "title": "3-СТАЕН, град Варна, Зимно кино Тра...",
-      "old_price": "118000 €",
-      "new_price": "116000 €",
-      "drop_pct": -1.69
+      "title": "ГАРАЖ, ПАРКОМЯСТО, град София, Друж...",
+      "old_price": "38000 €",
+      "new_price": "37000 €",
+      "drop_pct": -2.63
     },
     {
-      "title": "2-СТАЕН, град Варна, Лятно кино Тра...",
-      "old_price": "99000 €",
-      "new_price": "98000 €",
-      "drop_pct": -1.01
+      "title": "2-СТАЕН, град София, Люлин - център",
+      "old_price": "155000 €",
+      "new_price": "150000 €",
+      "drop_pct": -3.22
     }
   ],
   "history": [
@@ -651,30 +651,30 @@
     },
     {
       "date": "2026-12-27",
-      "fetched_at": "2026-12-27T01:52:39.520601+02:00",
+      "fetched_at": "2026-12-28T02:07:00.811036+02:00",
       "bg": {
-        "count": 1,
-        "avg_drop_pct": -6.68,
-        "max_drop_pct": -30.0
+        "count": 45,
+        "avg_drop_pct": -7.08,
+        "max_drop_pct": -50.0
       },
       "sofia": {
-        "count": 1,
-        "avg_drop_pct": -5.56,
+        "count": 15,
+        "avg_drop_pct": -4.79,
         "max_drop_pct": -26.4
       },
       "plovdiv": {
-        "count": 1,
-        "avg_drop_pct": -5.16,
+        "count": 2,
+        "avg_drop_pct": -5.02,
         "max_drop_pct": -15.65
       },
       "varna": {
-        "count": 7,
-        "avg_drop_pct": -6.93,
-        "max_drop_pct": -23.35
+        "count": 4,
+        "avg_drop_pct": -8.22,
+        "max_drop_pct": -50.0
       },
       "burgas": {
         "count": 1,
-        "avg_drop_pct": -4.01,
+        "avg_drop_pct": -3.95,
         "max_drop_pct": -13.79
       }
     }
